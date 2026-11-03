@@ -3,126 +3,132 @@ import { RouterLink } from 'vue-router'
 </script>
 
 <template>
-  <section class="relative overflow-hidden bg-gradient-to-br from-[#1E1B4B] via-[#4C1D95] to-[#831843] text-white py-20 lg:py-28 px-4 sm:px-6 lg:px-8">
-    <!-- Background subtle ambient glow effects -->
-    <div class="absolute -top-32 -left-32 w-96 h-96 bg-violet-500/20 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
+  <section class="relative bg-white border-b border-black text-black py-16 lg:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <!-- Subtle Grid / Texture Background -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#0000000a_1px,transparent_1px),linear-gradient(to_bottom,#0000000a_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10">
       
-      <!-- Left Column: Emotional Typography & CTA -->
+      <!-- Left Column: Editorial Headline & WNRS Brand Statement -->
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
         
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-pink-200 text-xs sm:text-sm font-semibold tracking-wide">
-          <span class="w-2 h-2 rounded-full bg-pink-400 animate-ping"></span>
-          Bộ bài kết nối tâm hồn thế hệ mới
+        <!-- Warning Label Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#C8102E] text-white text-xs font-black uppercase tracking-widest rounded-xs shadow-sm">
+          <span>⚠️</span>
+          <span>WARNING: FEELINGS MAY ARISE</span>
         </div>
 
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15]">
-          Biến những khoảng lặng thành những cuộc trò chuyện 
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-300 via-purple-200 to-pink-400">
-            đáng nhớ.
-          </span>
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tighter leading-[1.05] uppercase">
+          CHÚNG TA KHÔNG HỀ <span class="text-[#C8102E] underline decoration-4 underline-offset-8">XA LẠ.</span>
         </h1>
 
-        <p class="text-base sm:text-lg text-purple-100/90 font-normal max-w-xl mx-auto lg:mx-0 leading-relaxed">
-          Không còn cảm giác gượng gạo hay cúi đầu nhìn màn hình điện thoại. ChatterDeck mang đến những câu hỏi khơi gợi cảm xúc thật nhất để bạn và người thương cùng thấu hiểu.
+        <p class="text-xs sm:text-sm font-black uppercase tracking-widest text-neutral-500">
+          WE'RE NOT REALLY STRANGERS — PHIÊN BẢN VIỆT HOÁ & SÁNG TẠO
+        </p>
+
+        <p class="text-base sm:text-lg text-neutral-700 font-medium max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          Không còn cảm giác gượng gạo hay cúi đầu nhìn màn hình điện thoại. <strong>ChatterDeck</strong> mang đến 3 cấp độ câu hỏi giúp bạn và người đối diện mở lòng, bộc lộ sự tổn thương và kết nối sâu sắc.
         </p>
 
         <!-- CTA Buttons -->
-        <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
           <RouterLink
-            to="/shop"
-            class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-violet-950 font-bold text-base shadow-xl shadow-purple-950/30 hover:bg-pink-100 hover:scale-105 active:scale-95 transition-all duration-200 text-center flex items-center justify-center gap-2 group"
+            to="/product/original"
+            class="w-full sm:w-auto px-8 py-4 bg-[#C8102E] hover:bg-black text-white font-black text-xs sm:text-sm uppercase tracking-widest rounded-xs shadow-wnrs transition-all duration-200 text-center flex items-center justify-center gap-3 group"
           >
-            <span>Khám phá ngay</span>
-            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
+            <span>MUA BỘ BÀI GỐC (299.000₫)</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
           </RouterLink>
 
           <a
-            href="#brand-story"
-            class="w-full sm:w-auto px-7 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-base border border-white/25 backdrop-blur-sm transition-all text-center"
+            href="#rut-bai"
+            class="w-full sm:w-auto px-8 py-4 bg-white hover:bg-neutral-100 text-black border-2 border-black font-black text-xs sm:text-sm uppercase tracking-widest rounded-xs transition-all text-center"
           >
-            Tìm hiểu câu chuyện
+            RÚT BÀI TRỰC TIẾP ONLINE
           </a>
         </div>
 
-        <!-- Social Proof Stats -->
-        <div class="pt-8 border-t border-white/10 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 text-center lg:text-left">
+        <!-- WNRS Authentic Key Pillars -->
+        <div class="pt-6 border-t border-black/10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
           <div>
-            <div class="text-2xl sm:text-3xl font-extrabold text-pink-300">10,000+</div>
-            <div class="text-xs text-purple-200">Khoảnh khắc kết nối</div>
+            <div class="text-xs font-black uppercase tracking-widest text-[#C8102E]">CẤP ĐỘ 01</div>
+            <div class="text-sm sm:text-base font-black text-black">CẢM NHẬN</div>
+            <div class="text-[11px] text-neutral-500 uppercase">Perception</div>
           </div>
           <div>
-            <div class="text-2xl sm:text-3xl font-extrabold text-pink-300">50+</div>
-            <div class="text-xs text-purple-200">Câu hỏi sâu sắc</div>
+            <div class="text-xs font-black uppercase tracking-widest text-[#C8102E]">CẤP ĐỘ 02</div>
+            <div class="text-sm sm:text-base font-black text-black">KẾT NỐI</div>
+            <div class="text-[11px] text-neutral-500 uppercase">Connection</div>
           </div>
           <div>
-            <div class="text-2xl sm:text-3xl font-extrabold text-pink-300">4.9/5</div>
-            <div class="text-xs text-purple-200">Đánh giá yêu thích</div>
+            <div class="text-xs font-black uppercase tracking-widest text-[#C8102E]">CẤP ĐỘ 03</div>
+            <div class="text-sm sm:text-base font-black text-black">SOI CHIẾU</div>
+            <div class="text-[11px] text-neutral-500 uppercase">Reflection</div>
           </div>
         </div>
 
       </div>
 
-      <!-- Right Column: CSS-only Floating Card Deck Visual -->
+      <!-- Right Column: WNRS Iconic Red Box Mockup & Floating Cards -->
       <div class="lg:col-span-5 flex justify-center items-center py-6">
-        <div class="relative w-72 sm:w-80 h-96 sm:h-[420px] animate-float-slow">
+        <div class="relative w-72 sm:w-84 h-[440px] select-none">
           
-          <!-- Card 1: Bottom / Back Card (Rotated -9deg) -->
-          <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-violet-900 to-indigo-900 border-2 border-violet-400/30 shadow-2xl transform -rotate-10 translate-y-3 -translate-x-3 p-6 flex flex-col justify-between opacity-70">
-            <div class="flex justify-between items-center text-xs text-violet-300 font-mono tracking-wider">
-              <span>CHATTERDECK</span>
-              <span>LVL 01</span>
+          <!-- Layer 1: Background Level 3 Card (Rotated -8deg) -->
+          <div class="absolute inset-0 rounded-xl bg-neutral-900 border-2 border-black text-white p-6 shadow-2xl transform -rotate-8 translate-y-2 -translate-x-3 flex flex-col justify-between opacity-80">
+            <div class="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-[#C8102E]">
+              <span>LEVEL 3</span>
+              <span>REFLECTION</span>
             </div>
-            <p class="text-sm font-medium text-violet-200 italic">
-              "Cuộc gặp gỡ nào cũng bắt đầu bằng một sự can đảm."
+            <p class="text-base font-bold leading-snug">
+              "Tôi đã vô tình dạy cho bạn điều gì về chính bản thân bạn sau hôm nay?"
             </p>
-            <div class="w-6 h-6 rounded-full bg-violet-400/20 border border-violet-400/40"></div>
+            <div class="text-[9px] font-mono tracking-widest text-neutral-400 uppercase">
+              CHATTERDECK VIETNAM
+            </div>
           </div>
 
-          <!-- Card 2: Middle Card (Rotated 6deg) -->
-          <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-pink-800 to-purple-900 border-2 border-pink-400/40 shadow-2xl transform rotate-6 translate-y-1 translate-x-2 p-6 flex flex-col justify-between opacity-85">
-            <div class="flex justify-between items-center text-xs text-pink-300 font-mono tracking-wider">
-              <span>CHATTERDECK</span>
-              <span>LVL 02</span>
+          <!-- Layer 2: Middle Level 2 Card (Rotated 6deg) -->
+          <div class="absolute inset-0 rounded-xl bg-white border-2 border-black text-black p-6 shadow-2xl transform rotate-6 translate-y-1 translate-x-2 flex flex-col justify-between">
+            <div class="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-[#C8102E]">
+              <span>LEVEL 2</span>
+              <span>CONNECTION</span>
             </div>
-            <p class="text-base font-semibold text-pink-100">
-              "Nếu không sợ bị đánh giá, bạn muốn làm gì nhất lúc này?"
+            <p class="text-lg font-black leading-snug tracking-tight">
+              "Điều gì bạn đang lo nghĩ quá mức (overthinking) dạo gần đây?"
             </p>
-            <div class="w-6 h-6 rounded-full bg-pink-400/20 border border-pink-400/40 self-end"></div>
+            <div class="flex justify-between items-center text-[9px] font-mono text-neutral-400 uppercase">
+              <span>CAN ĐẢM MỞ LÒNG</span>
+              <span>CHATTERDECK</span>
+            </div>
           </div>
 
-          <!-- Card 3: Top / Front Card (Rotated -2deg) -->
-          <div class="absolute inset-0 rounded-3xl bg-white text-slate-900 shadow-2xl shadow-purple-950/50 transform -rotate-2 p-7 flex flex-col justify-between border-4 border-white transition-transform hover:rotate-0 duration-300 group">
+          <!-- Layer 3: Iconic Red Box Front (Rotated -2deg) -->
+          <div class="absolute inset-0 rounded-xl bg-[#C8102E] border-2 border-black text-white p-7 shadow-2xl shadow-red-950/40 transform -rotate-2 hover:rotate-0 transition-transform duration-300 flex flex-col justify-between">
             
-            <!-- Card Header -->
-            <div class="flex justify-between items-center pb-4 border-b border-slate-100">
-              <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-pink-500"></span>
-                <span class="text-xs font-black tracking-widest uppercase text-violet-700">ChatterDeck.</span>
-              </div>
-              <span class="text-[11px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full">
-                Thẻ #27
-              </span>
+            <!-- Top Box Bar -->
+            <div class="flex justify-between items-center text-[10px] font-black tracking-widest uppercase">
+              <span class="bg-black text-white px-2 py-0.5 rounded-xs">ORIGINAL</span>
+              <span class="tracking-widest">54 CARDS</span>
             </div>
 
-            <!-- Card Question -->
-            <div class="my-auto py-4">
-              <span class="text-xs font-bold uppercase tracking-wider text-pink-500 mb-2 block">
-                .Câu hỏi kết nối
-              </span>
-              <p class="text-xl sm:text-2xl font-black text-slate-800 tracking-tight leading-snug">
-                "Lần cuối cùng bạn cảm thấy được thấu hiểu thực sự là khi nào?"
+            <!-- Box Center Brand Title -->
+            <div class="text-center my-auto space-y-3">
+              <div class="w-12 h-1 bg-white mx-auto"></div>
+              <h2 class="text-2xl sm:text-3xl font-black tracking-tighter uppercase leading-none">
+                CHATTERDECK
+              </h2>
+              <p class="text-[10px] font-black uppercase tracking-widest text-white/90">
+                A PURPOSE DRIVEN CARD GAME
               </p>
+              <div class="inline-block bg-white text-black px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded-xs shadow-sm">
+                WARNING: FEELINGS MAY ARISE
+              </div>
             </div>
 
-            <!-- Card Footer -->
-            <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-              <span class="italic font-serif">Lắng nghe mà không phán xét</span>
-              <span class="font-bold text-violet-600 group-hover:scale-110 transition-transform">🤍</span>
+            <!-- Bottom Box Info -->
+            <div class="pt-4 border-t border-white/30 flex justify-between items-center text-[9px] font-black tracking-widest uppercase text-white/80">
+              <span>LEVEL 1 - 3</span>
+              <span>2 - 6 PLAYERS</span>
             </div>
 
           </div>
@@ -133,4 +139,3 @@ import { RouterLink } from 'vue-router'
     </div>
   </section>
 </template>
-

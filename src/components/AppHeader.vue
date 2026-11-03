@@ -8,10 +8,11 @@ const { itemCount } = useCart()
 const mobileMenuOpen = ref(false)
 
 const navLinks = [
-  { name: 'Trang chủ', path: '/' },
-  { name: 'Cửa hàng', path: '/shop' },
-  { name: 'Về chúng tôi', path: '/#ve-chung-toi' },
-  { name: 'Chính sách', path: '/chinh-sach/giao-hang' }
+  { name: 'CỬA HÀNG', path: '/shop' },
+  { name: '3 CẤP ĐỘ', path: '/#levels' },
+  { name: 'RÚT BÀI ONLINE', path: '/#rut-bai' },
+  { name: 'VỀ CHÚNG TÔI', path: '/#cau-chuyen' },
+  { name: 'CHÍNH SÁCH', path: '/chinh-sach/giao-hang' }
 ]
 
 const toggleMobileMenu = () => {
@@ -24,11 +25,40 @@ const closeMobileMenu = () => {
 </script>
 
 <template>
-  <header class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-purple-100 shadow-xs transition-all">
-    <!-- Top banner -->
-    <div class="bg-gradient-to-r from-violet-600 to-pink-500 text-white text-xs sm:text-sm font-medium py-2 px-4 text-center tracking-wide flex items-center justify-center gap-2">
-      <span class="inline-block animate-pulse">🎓</span>
-      <span>Dự án học tập sinh viên - Không bán thật</span>
+  <header class="sticky top-0 z-50 w-full bg-white border-b border-black/10 transition-all">
+    <!-- Top WNRS Iconic Marquee Ticker -->
+    <div class="bg-[#C8102E] text-white overflow-hidden py-2 text-xs font-black uppercase tracking-widest select-none border-b border-black">
+      <div class="animate-marquee whitespace-nowrap flex items-center gap-8">
+        <span class="inline-flex items-center gap-3">
+          <span>WARNING: FEELINGS MAY ARISE</span>
+          <span class="text-white/60">★</span>
+          <span>WE'RE NOT REALLY STRANGERS</span>
+          <span class="text-white/60">★</span>
+          <span>HOW ARE YOU, REALLY?</span>
+          <span class="text-white/60">★</span>
+          <span>CHATTERDECK VIETNAM</span>
+          <span class="text-white/60">★</span>
+          <span>DỰ ÁN HỌC TẬP SINH VIÊN - KHÔNG THƯƠNG MẠI</span>
+          <span class="text-white/60">★</span>
+          <span>MIỄN PHÍ VẬN CHUYỂN ĐƠN TỪ 500.000₫</span>
+          <span class="text-white/60">★</span>
+        </span>
+        <!-- Duplicate for seamless loop -->
+        <span class="inline-flex items-center gap-3">
+          <span>WARNING: FEELINGS MAY ARISE</span>
+          <span class="text-white/60">★</span>
+          <span>WE'RE NOT REALLY STRANGERS</span>
+          <span class="text-white/60">★</span>
+          <span>HOW ARE YOU, REALLY?</span>
+          <span class="text-white/60">★</span>
+          <span>CHATTERDECK VIETNAM</span>
+          <span class="text-white/60">★</span>
+          <span>DỰ ÁN HỌC TẬP SINH VIÊN - KHÔNG THƯƠNG MẠI</span>
+          <span class="text-white/60">★</span>
+          <span>MIỄN PHÍ VẬN CHUYỂN ĐƠN TỪ 500.000₫</span>
+          <span class="text-white/60">★</span>
+        </span>
+      </div>
     </div>
 
     <!-- Main Navigation Bar -->
@@ -38,17 +68,15 @@ const closeMobileMenu = () => {
         <!-- Logo -->
         <div class="flex items-center gap-3">
           <RouterLink to="/" class="flex items-center gap-2.5 group" @click="closeMobileMenu">
-            <img
-              src="/logo.jpg"
-              alt="ChatterDeck Logo"
-              class="w-10 h-10 rounded-xl object-cover shadow-md shadow-purple-500/20 group-hover:scale-105 transition-transform duration-200 border border-purple-200/60"
-            />
+            <div class="w-9 h-9 sm:w-10 sm:h-10 bg-[#C8102E] text-white flex items-center justify-center font-black text-lg rounded-sm shadow-sm group-hover:bg-black transition-colors duration-200">
+              CD
+            </div>
             <div class="flex flex-col">
-              <span class="text-xl sm:text-2xl font-black tracking-tight text-[#1E1B4B] group-hover:text-violet-600 transition-colors">
-                ChatterDeck<span class="text-pink-500">.</span>
+              <span class="text-xl sm:text-2xl font-black tracking-tighter text-black group-hover:text-[#C8102E] transition-colors">
+                CHATTERDECK<span class="text-[#C8102E]">.</span>
               </span>
-              <span class="text-[10px] uppercase font-bold tracking-widest text-violet-600/70 -mt-1 hidden sm:block">
-                Card Game
+              <span class="text-[9px] uppercase font-bold tracking-widest text-neutral-500 -mt-1 hidden sm:block">
+                We're Not Really Strangers
               </span>
             </div>
           </RouterLink>
@@ -60,13 +88,13 @@ const closeMobileMenu = () => {
             v-for="link in navLinks"
             :key="link.name"
             :to="link.path"
-            class="text-sm font-semibold transition-colors duration-200 relative py-1 hover:text-violet-600"
-            :class="route.path === link.path ? 'text-violet-600 font-bold' : 'text-slate-600'"
+            class="text-xs font-black uppercase tracking-wider transition-colors duration-150 relative py-1 hover:text-[#C8102E]"
+            :class="route.path === link.path ? 'text-[#C8102E]' : 'text-neutral-900'"
           >
             {{ link.name }}
             <span
               v-if="route.path === link.path"
-              class="absolute bottom-0 left-0 w-full h-0.5 bg-violet-600 rounded-full"
+              class="absolute bottom-0 left-0 w-full h-[2px] bg-[#C8102E]"
             ></span>
           </RouterLink>
         </nav>
@@ -76,34 +104,33 @@ const closeMobileMenu = () => {
           <!-- Cart Button -->
           <RouterLink
             to="/cart"
-            class="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-violet-50 hover:bg-violet-100 text-violet-700 transition-colors duration-200 border border-violet-200/60"
+            class="flex items-center gap-2 px-3.5 py-2 rounded-full border border-black/20 hover:border-black bg-white hover:bg-neutral-50 text-black transition-all duration-200"
             title="Giỏ hàng của bạn"
           >
-            <!-- Cart Icon -->
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
             </svg>
-            <span class="hidden sm:inline text-xs font-bold uppercase tracking-wider">Giỏ hàng</span>
+            <span class="hidden sm:inline text-xs font-black uppercase tracking-wider">GIỎ HÀNG</span>
             
             <span
-              class="w-5 h-5 rounded-full bg-pink-500 text-white text-xs font-bold flex items-center justify-center -ml-0.5 shadow-xs"
+              class="w-5 h-5 rounded-full bg-[#C8102E] text-white text-[11px] font-black flex items-center justify-center -ml-0.5 shadow-sm"
               :class="{ 'animate-bounce': itemCount > 0 }"
             >
               {{ itemCount }}
             </span>
           </RouterLink>
 
-          <!-- Mobile Hamburger Menu Button -->
+          <!-- Mobile Hamburger Button -->
           <button
             @click="toggleMobileMenu"
-            class="md:hidden p-2 rounded-lg text-slate-700 hover:text-violet-600 hover:bg-violet-50 transition-colors focus:outline-hidden"
+            class="md:hidden p-2 text-black hover:text-[#C8102E] transition-colors focus:outline-hidden"
             aria-label="Menu"
           >
             <svg v-if="!mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
             <svg v-else class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
@@ -113,29 +140,27 @@ const closeMobileMenu = () => {
     <!-- Mobile Drawer Menu -->
     <div
       v-show="mobileMenuOpen"
-      class="md:hidden border-t border-purple-100 bg-white/95 px-4 pt-3 pb-6 space-y-2 backdrop-blur-md transition-all shadow-lg"
+      class="md:hidden border-t border-black/10 bg-white px-5 pt-4 pb-6 space-y-3 shadow-xl"
     >
       <RouterLink
         v-for="link in navLinks"
         :key="link.name"
         :to="link.path"
         @click="closeMobileMenu"
-        class="block px-3 py-2.5 rounded-lg text-base font-medium transition-colors"
-        :class="route.path === link.path ? 'bg-violet-50 text-violet-700 font-bold' : 'text-slate-700 hover:bg-slate-50'"
+        class="block py-2.5 text-sm font-black uppercase tracking-wider border-b border-neutral-100 text-black hover:text-[#C8102E]"
       >
         {{ link.name }}
       </RouterLink>
       
-      <div class="pt-2 border-t border-slate-100 flex flex-col gap-2">
+      <div class="pt-2">
         <RouterLink
           to="/shop"
           @click="closeMobileMenu"
-          class="w-full text-center py-2.5 px-4 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-semibold text-sm shadow-md transition-all"
+          class="block w-full py-3 bg-[#C8102E] text-white text-center text-xs font-black uppercase tracking-widest rounded-sm hover:bg-black transition-colors"
         >
-          Mua ngay các bộ bài
+          MUA BỘ BÀI GỐC NGAY
         </RouterLink>
       </div>
     </div>
   </header>
 </template>
-

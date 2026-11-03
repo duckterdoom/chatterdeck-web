@@ -17,76 +17,71 @@ const toggleFlip = () => {
 
 <template>
   <div 
-    class="w-full h-80 sm:h-96 perspective-1000 cursor-pointer select-none group"
+    class="w-full h-84 sm:h-96 perspective-1000 cursor-pointer select-none group"
     @click="toggleFlip"
   >
     <div
-      class="relative w-full h-full duration-500 transform-style-3d transition-transform rounded-3xl shadow-xl"
-      :class="{ 'rotate-y-180': isFlipped, 'group-hover:scale-102': true }"
+      class="relative w-full h-full duration-500 transform-style-3d transition-transform rounded-xl border-2 border-black"
+      :class="{ 'rotate-y-180': isFlipped, 'hover:shadow-wnrs': !isFlipped }"
     >
       
-      <!-- Front of the Card -->
+      <!-- Front of the Card (Authentic WNRS Card Face) -->
       <div 
-        class="absolute inset-0 w-full h-full rounded-3xl p-6 sm:p-8 flex flex-col justify-between backface-hidden bg-gradient-to-br border-2 border-white/20 text-white shadow-lg overflow-hidden"
-        :class="item.color || 'from-violet-600 to-pink-500'"
+        class="absolute inset-0 w-full h-full rounded-xl p-6 sm:p-8 flex flex-col justify-between backface-hidden bg-white text-black shadow-lg"
       >
-        <!-- Decorative subtle pattern -->
-        <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
-
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-widest px-3 py-1 bg-white/20 rounded-full backdrop-blur-sm">
-            .{{ item.tag }}
+        <!-- Top Bar -->
+        <div class="flex items-center justify-between border-b border-black/10 pb-3">
+          <span class="text-[11px] font-black uppercase tracking-widest text-[#C8102E] bg-red-50 px-2.5 py-1 rounded-xs border border-red-200">
+            {{ item.tag }}
           </span>
-          <span class="text-xs font-mono opacity-80">CHATTERDECK</span>
+          <span class="text-[10px] font-mono tracking-widest text-neutral-400 uppercase">
+            CHATTERDECK
+          </span>
         </div>
 
-        <div class="text-center my-auto px-2">
-          <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl">
-            ✨
-          </div>
-          <h3 class="text-lg sm:text-xl font-bold tracking-tight">
-            {{ item.tag }} - Chạm đến cảm xúc
-          </h3>
-          <p class="text-xs sm:text-sm text-purple-100 mt-2 font-medium">
-            Rê chuột hoặc chạm vào thẻ bài để lật mở câu hỏi
+        <!-- Center Question Prompt -->
+        <div class="my-auto py-2">
+          <span class="text-3xl font-serif text-[#C8102E] leading-none block mb-1">“</span>
+          <p class="text-xl sm:text-2xl font-black text-black leading-snug tracking-tight uppercase">
+            {{ item.question }}
           </p>
         </div>
 
-        <div class="flex items-center justify-between pt-4 border-t border-white/20 text-xs font-medium">
-          <span>Chạm để lật</span>
-          <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
+        <!-- Bottom Card Hint Bar -->
+        <div class="flex items-center justify-between pt-3 border-t border-black/10 text-[11px] font-black uppercase tracking-wider text-neutral-400 group-hover:text-black transition-colors">
+          <span>CHẠM ĐỂ XEM GỢI Ý</span>
+          <span class="text-[#C8102E]">↺ LẬT THẺ</span>
         </div>
       </div>
 
-      <!-- Back of the Card (Revealed on hover/flip) -->
+      <!-- Back of the Card (Deep Reflection / Hint) -->
       <div 
-        class="absolute inset-0 w-full h-full rounded-3xl p-6 sm:p-8 flex flex-col justify-between backface-hidden rotate-y-180 bg-white text-slate-800 border-2 border-violet-100 shadow-xl"
+        class="absolute inset-0 w-full h-full rounded-xl p-6 sm:p-8 flex flex-col justify-between backface-hidden rotate-y-180 bg-[#C8102E] text-white shadow-lg"
       >
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-          <span class="text-xs font-bold text-pink-600 uppercase tracking-wider">
-            .Câu hỏi dành cho bạn
+        <div class="flex items-center justify-between pb-3 border-b border-white/20">
+          <span class="text-[11px] font-black uppercase tracking-widest bg-black text-white px-2 py-0.5 rounded-xs">
+            GỢI Ý MỞ LÒNG
           </span>
-          <span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span>
+          <span class="text-[10px] font-mono tracking-widest text-white/80 uppercase">
+            FEELINGS MAY ARISE
+          </span>
         </div>
 
-        <div class="my-auto py-2">
-          <p class="text-xl sm:text-2xl font-black text-slate-900 leading-snug tracking-tight">
-            "{{ item.question }}"
+        <div class="my-auto py-2 space-y-3">
+          <p class="text-base sm:text-lg font-bold leading-relaxed text-white">
+            {{ item.backHint }}
           </p>
-          <p class="text-xs sm:text-sm text-slate-500 mt-4 leading-relaxed italic bg-purple-50/80 p-3 rounded-xl border border-purple-100/50">
-            💡 {{ item.backHint }}
-          </p>
+          <div class="p-3 bg-black/20 rounded-lg text-xs font-medium text-white/90 border border-white/20">
+            💡 <em>Hãy lắng nghe đối phương bằng 100% sự tập trung mà không ngắt lời hay phán xét.</em>
+          </div>
         </div>
 
-        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-          <span>ChatterDeck Card</span>
-          <span class="text-violet-600 font-bold">Chạm để lật lại ↺</span>
+        <div class="pt-3 border-t border-white/20 flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-white/80">
+          <span>CHATTERDECK VIETNAM</span>
+          <span class="underline">CHẠM ĐỂ QUAY LẠI ↺</span>
         </div>
       </div>
 
     </div>
   </div>
 </template>
-

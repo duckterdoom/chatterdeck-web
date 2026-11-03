@@ -1,188 +1,244 @@
 export const products = [
   {
     id: 'original',
-    name: 'ChatterDeck Original',
-    subtitle: 'Bộ bài kinh điển mở đầu mọi câu chuyện',
+    name: 'ChatterDeck Original Edition',
+    subtitle: 'Bộ bài kinh điển mở đầu mọi kết nối sâu sắc',
     price: 299000,
     originalPrice: null,
     category: 'Bộ bài chính',
-    cardCount: '50 lá bài',
-    players: '2 - 8 người',
-    duration: '30 - 60 phút',
+    cardCount: '54 lá bài',
+    players: '2 - 6 người',
+    duration: '30 - 90 phút',
     age: '16+',
-    badge: 'Bán chạy nhất',
+    badge: 'BÁN CHẠY NHẤT',
     rating: 4.9,
-    reviewCount: 142,
-    gradient: 'from-violet-600 via-purple-600 to-pink-500',
-    cardAccent: '#7C3AED',
-    tagline: '50 câu hỏi phá vỡ mọi khoảng lặng.',
-    description: '50 câu hỏi phá vỡ mọi khoảng lặng. Bộ bài kinh điển dành cho mọi cuộc gặp gỡ bạn bè, gia đình hoặc đồng nghiệp.',
-    longDescription: `ChatterDeck Original là bộ bài nền tảng giúp chuyển đổi những buổi gặp gỡ ngượng ngùng thành những kết nối chân thành. Được thiết kế với 3 cấp độ câu hỏi: Khởi động (Icebreaker), Kết nối (Connection), và Sâu sắc (Reflection), bộ bài mang đến trải nghiệm tự nhiên, không gượng ép và tràn ngập tiếng cười lẫn sự đồng cảm.
+    reviewCount: 184,
+    gradient: 'bg-[#C8102E]',
+    cardAccent: '#C8102E',
+    tagline: '54 câu hỏi chia 3 cấp độ: Cảm nhận, Kết nối và Soi chiếu.',
+    description: 'Bộ bài kinh điển lấy cảm hứng từ triết lý "We\'re Not Really Strangers". 3 cấp độ câu hỏi giúp phá vỡ vỏ bọc xã giao và chạm đến cảm xúc thật nhất.',
+    longDescription: `ChatterDeck Original Edition được tạo ra với một sứ mệnh duy nhất: Biến những người xa lạ thành những người bạn tâm giao, và giúp những người đã quen nhau thấu hiểu nhau sâu sắc hơn.
 
-Bộ bài bao gồm chất liệu giấy mỹ thuật cao cấp cán màng mờ chống thấm, hộp cứng nam châm sang trọng thích hợp làm quà tặng ý nghĩa.`,
+Bộ bài được chia thành 3 cấp độ tăng dần mức độ mở lòng:
+- Cấp độ 1: CẢM NHẬN (Perception) - Nhận thức về đối phương qua trực giác ban đầu.
+- Cấp độ 2: KẾT NỐI (Connection) - Đào sâu vào thế giới nội tâm và những điều dễ tổn thương.
+- Cấp độ 3: SOI CHIẾU (Reflection) - Đúc kết và nhìn nhận lại sự gắn kết sau cuộc trò chuyện.
+Kèm theo LÁ BÀI CUỐI CÙNG (Final Card) để viết lời nhắn gửi chân thành.`,
     features: [
-      '50 câu hỏi độc quyền chia làm 3 cấp độ cảm xúc',
-      'Giấy bìa 350gsm cán màng mờ bảo vệ chống trầy',
-      'Hộp cứng nắp nam châm tinh tế, nhỏ gọn mang đi du lịch',
-      'Kèm theo hướng dẫn chơi và luật bổ sung thú vị'
+      '54 thẻ bài thiết kế tối giản, phong cách editorial đậm chất nghệ thuật',
+      'Phân chia rõ ràng thành 3 Level cảm xúc + Lá bài cuối cùng (Final Card)',
+      'Chất giấy mỹ thuật 350gsm cán màng mờ cao cấp, chống nước nhẹ và chống trầy',
+      'Hộp cứng nắp gập đỏ rực signature, dập chìm typography sang trọng'
     ],
-    howToPlay: `1. Xáo đều bộ bài và đặt úp giữa bàn.
-2. Lần lượt từng người chơi rút một lá bài và đọc to câu hỏi cho cả nhóm hoặc chỉ định một người trả lời.
-3. Mọi người có thể tự do chia sẻ quan điểm của mình về câu hỏi đó. Không có câu trả lời đúng hay sai, chỉ có sự lắng nghe và thấu hiểu.
-4. Luật đặc biệt "Bỏ qua": Mỗi người có 1 quyền bỏ qua câu hỏi nếu chưa sẵn sàng chia sẻ.`,
+    howToPlay: `1. Đặt bộ bài ở giữa bàn theo thứ tự: Level 1 -> Level 2 -> Level 3.
+2. Lần lượt từng người rút lá bài và đọc to cho cả hai cùng trả lời.
+3. Nguyên tắc vàng: Trả lời thành thật, lắng nghe không phán xét.
+4. Kết thúc bằng Final Card: Mỗi người viết một lời nhắn gửi cho đối phương và chỉ được đọc khi đã về đến nhà.`,
     reviews: [
       {
         name: 'Hoàng Nam',
-        date: '15/10/2026',
+        date: '28/10/2026',
         rating: 5,
-        comment: 'Tụi mình chơi thử trong chuyến đi Đà Lạt, cả đám ngồi nói chuyện tới 3h sáng mà không ai đụng vào điện thoại!'
+        comment: 'Phong cách tối giản đỏ trắng cực kỳ ấn tượng, câu hỏi rất thông minh và đánh trúng tâm lý người trẻ!'
       },
       {
         name: 'Minh Thư',
-        date: '02/10/2026',
+        date: '18/10/2026',
         rating: 5,
-        comment: 'Bài in rất đẹp, chất giấy mịn và câu hỏi cực kỳ tinh tế, không hề sáo rỗng hay gượng gạo.'
-      }
-    ]
-  },
-  {
-    id: 'ca-phe',
-    name: 'ChatterDeck - Cà Phê Edition',
-    subtitle: 'Phiên bản nhẹ nhàng cho buổi hẹn trà chiều',
-    price: 249000,
-    originalPrice: null,
-    category: 'Bộ mở rộng',
-    cardCount: '30 lá bài',
-    players: '2 - 4 người',
-    duration: '20 - 45 phút',
-    age: '14+',
-    badge: 'Mới ra mắt',
-    rating: 4.8,
-    reviewCount: 89,
-    gradient: 'from-amber-500 via-rose-400 to-pink-500',
-    cardAccent: '#F59E0B',
-    tagline: '30 câu hỏi nhẹ nhàng, lý tưởng cho buổi cà phê.',
-    description: '30 câu hỏi nhẹ nhàng, lý tưởng cho buổi cà phê cùng bạn bè. Dễ tiếp cận, vui vẻ và tạo cảm giác ấm áp.',
-    longDescription: `Phiên bản Cà Phê Edition tập trung vào những chủ đề cuộc sống thường nhật, góc nhìn hài hước, sở thích cá nhân và những mẩu chuyện nhỏ thường bị lãng quên trong nhịp sống hối hả. Rất thích hợp cho buổi gặp đầu tiên, hò hẹn nhẹ nhàng hoặc một buổi chiều thảnh thơi tại quán quen.`,
-    features: [
-      '30 câu hỏi tươi vui, kích thích chia sẻ sở thích cá nhân',
-      'Thiết kế gam màu ấm áp, kích thước nhỏ gọn bỏ vừa túi áo',
-      'Chất giấy chống lóa, bền màu theo thời gian',
-      'Thích hợp kết hợp cùng bộ ChatterDeck Original'
-    ],
-    howToPlay: `Rút một lá bài bên tách cà phê của bạn, đọc to câu hỏi và để cuộc trò chuyện tự nhiên lan tỏa. Không cần chấm điểm hay người thắng kẻ thua!`,
-    reviews: [
-      {
-        name: 'Thanh Trúc',
-        date: '20/10/2026',
-        rating: 5,
-        comment: 'Rất hợp với các buổi hẹn hò cà phê cuối tuần, không khí nhẹ nhàng mà hiểu bạn mình thêm rất nhiều.'
+        comment: 'Tụi mình chơi thử trong buổi hẹn hò thứ 2, từ ngại ngùng chuyển sang tâm sự tới 2h sáng lúc nào không hay.'
       }
     ]
   },
   {
     id: 'deep-talk',
-    name: 'ChatterDeck - Deep Talk',
-    subtitle: 'Chạm sâu vào thế giới nội tâm và cảm xúc',
+    name: 'ChatterDeck - Deep Talk Edition',
+    subtitle: 'Chạm sâu vào góc khuất tâm hồn và những tổn thương',
     price: 279000,
     originalPrice: null,
     category: 'Bộ mở rộng',
-    cardCount: '40 lá bài',
-    players: '2 - 6 người',
+    cardCount: '45 lá bài',
+    players: '2 - 4 người',
     duration: '45 - 90 phút',
     age: '18+',
-    badge: 'Được yêu thích',
+    badge: 'TÂM SỰ ĐÊM MUỘN',
     rating: 5.0,
-    reviewCount: 215,
-    gradient: 'from-indigo-900 via-purple-800 to-violet-600',
-    cardAccent: '#4C1D95',
-    tagline: '40 câu hỏi để hiểu nhau hơn. Dành cho những mối quan hệ thân thiết.',
-    description: '40 câu hỏi để hiểu nhau hơn. Dành cho những mối quan hệ thân thiết, nơi bạn có thể dũng cảm bộc lộ tổn thương và ước mơ.',
-    longDescription: `Có những câu hỏi chúng ta hiếm khi tự hỏi chính mình, và càng ít khi dám hỏi người khác. ChatterDeck Deep Talk mở ra một không gian an toàn và ấm cúng để bạn gác lại phòng bị, thổ lộ những trăn trở về bản thân, nỗi sợ hãi, ước mơ thầm kín và sự trân trọng dành cho đối phương.`,
+    reviewCount: 230,
+    gradient: 'bg-[#111111]',
+    cardAccent: '#111111',
+    tagline: '45 câu hỏi dũng cảm bộc lộ tổn thương, ước mơ và sự thật.',
+    description: 'Dành riêng cho những đêm muộn, khi bạn và người ấy sẵn sàng bỏ lại mọi phòng thủ để nhìn thẳng vào tâm can nhau.',
+    longDescription: `Có những điều chúng ta cất giấu rất kỹ sau nụ cười hàng ngày. Deep Talk Edition là không gian an toàn để bạn nói ra những nỗi sợ, sự nghi ngờ bản thân và những vết thương đang lành. Được thiết kế với tone màu đen huyền bí kết hợp typography đỏ cảnh báo, bộ bài mang lại trải nghiệm cảm xúc sâu lắng nhất.`,
     features: [
-      '40 câu hỏi sâu sắc do đội ngũ chuyên gia tâm lý tư vấn nội dung',
-      'Bao bì tone màu huyền bí, sâu lắng tạo không khí tĩnh tại',
-      'Giấy in mỹ thuật cao cấp cán màng nhung cao cấp',
-      'Tặng kèm lá bài "Khoảng lặng ôm ấp" đặc biệt'
+      '45 câu hỏi đào sâu tâm lý được chọn lọc kỹ lưỡng',
+      'Thiết kế đen tuyền sang trọng với chữ đỏ cảnh báo nổi bật',
+      'Chất liệu thẻ bài cao cấp siêu mịn tay khi cầm',
+      'Thích hợp chơi lúc nửa đêm cùng bạn thân hoặc tri kỷ'
     ],
-    howToPlay: `Nên chơi trong không gian yên tĩnh, ánh sáng dịu. Hãy bật chế độ máy bay trên điện thoại. Hãy lắng nghe chân thành mà không phán xét bất kỳ câu trả lời nào.`,
+    howToPlay: `Chọn một không gian yên tĩnh, tắt bớt ánh đèn chói, chuẩn bị một tách trà hoặc đồ uống yêu thích. Rút từng lá và lắng nghe bằng trọn vẹn trái tim.`,
     reviews: [
       {
-        name: 'Quang Huy',
-        date: '18/10/2026',
+        name: 'Tuấn Khang',
+        date: '25/10/2026',
         rating: 5,
-        comment: 'Cảm giác như được chữa lành. Lần đầu tiên nhóm bạn thân 7 năm của mình mới thật sự thấu hiểu những áp lực của nhau.'
+        comment: 'Khóc thật sự các bạn ạ. Nhiều câu hỏi khiến mình nhận ra mình đã kìm nén quá nhiều thứ bấy lâu nay.'
       }
     ]
   },
   {
     id: 'couple',
-    name: 'ChatterDeck - Couple Edition',
-    subtitle: 'Dành riêng cho những trái tim đang cùng chung nhịp đập',
-    price: 299000,
+    name: 'ChatterDeck - Couples Edition',
+    subtitle: 'Dành riêng cho các cặp đôi muốn yêu lại từ đầu',
+    price: 289000,
+    originalPrice: null,
+    category: 'Bộ mở rộng',
+    cardCount: '50 lá bài',
+    players: '2 người',
+    duration: '30 - 60 phút',
+    age: '16+',
+    badge: 'DÀNH CHO CẶP ĐÔI',
+    rating: 4.9,
+    reviewCount: 165,
+    gradient: 'bg-[#E11D48]',
+    cardAccent: '#E11D48',
+    tagline: '50 câu hỏi khơi dậy ngọn lửa thấu hiểu và lãng mạn.',
+    description: 'Dù mới yêu hay đã bên nhau nhiều năm, bộ bài sẽ giúp hai bạn khám phá những khía cạnh mới chưa từng biết về nửa kia.',
+    longDescription: `Tình yêu thường nguội lạnh không phải vì hết thương, mà vì chúng ta nghĩ mình đã biết hết mọi điều về đối phương. Couples Edition mang lại sự rung động của những ngày đầu tiên, giúp hai bạn chia sẻ về ngôn ngữ tình yêu, mong muốn thầm kín và cùng nhau vẽ nên tương lai chung.`,
+    features: [
+      '50 câu hỏi từ ngọt ngào, hóm hỉnh đến sâu sắc chạm đáy tim',
+      'Thiết kế tone hồng đỏ tình yêu tối giản, thanh lịch',
+      'Giúp giải tỏa những khúc mắc và hiểu rõ ngôn ngữ tình yêu của nhau',
+      'Món quà kỷ niệm hoàn hảo cho các cặp đôi'
+    ],
+    howToPlay: `Dành riêng cho hai người trong một buổi tối hẹn hò lãng mạn. Rút bài xen kẽ và trả lời mà không vội vàng phán xét hay tranh cãi.`,
+    reviews: [
+      {
+        name: 'Phương Linh',
+        date: '21/10/2026',
+        rating: 5,
+        comment: 'Cảm giác như được yêu lại từ đầu vậy. Có những điều bên nhau 3 năm rồi mình mới được nghe anh ấy chia sẻ.'
+      }
+    ]
+  },
+  {
+    id: 'ca-phe',
+    name: 'ChatterDeck - Coffee Edition',
+    subtitle: 'Nhẹ nhàng, thư giãn cho những buổi cà phê quen',
+    price: 249000,
     originalPrice: null,
     category: 'Bộ mở rộng',
     cardCount: '35 lá bài',
-    players: '2 người (Cặp đôi)',
-    duration: '30 - 60 phút',
-    age: '18+',
-    badge: 'Hot cho cặp đôi',
-    rating: 4.9,
-    reviewCount: 178,
-    gradient: 'from-rose-500 via-pink-500 to-red-400',
-    cardAccent: '#EC4899',
-    tagline: '35 câu hỏi dành riêng cho các cặp đôi. Vì yêu là hiểu nhau nhiều hơn.',
-    description: '35 câu hỏi dành riêng cho các cặp đôi. Vì yêu là hiểu nhau nhiều hơn từ quá khứ, hiện tại đến những dự định tương lai.',
-    longDescription: `Ngay cả khi đã ở bên nhau nhiều năm, liệu bạn có chắc mình đã hiểu hết người ấy? ChatterDeck Couple Edition dẫn dắt hai bạn đi qua những ký ức lần đầu gặp gỡ, cảm xúc thầm kín, ngôn ngữ tình yêu yêu thích và cách cả hai muốn được đồng hành trên chặng đường phía trước.`,
+    players: '2 - 6 người',
+    duration: '20 - 45 phút',
+    age: '14+',
+    badge: 'DỄ CHƠI',
+    rating: 4.8,
+    reviewCount: 92,
+    gradient: 'bg-[#9A3412]',
+    cardAccent: '#9A3412',
+    tagline: '35 câu hỏi nhẹ nhàng khơi mào tiếng cười bên tách cà phê.',
+    description: 'Dễ tiếp cận, tươi vui và ấm áp. Lựa chọn tuyệt vời cho buổi hẹn hò đầu tiên hoặc buổi gặp mặt cuối tuần.',
+    longDescription: `Phiên bản Coffee Edition xoay quanh những thói quen đời thường, sở thích kỳ lạ, ký ức tuổi thơ và những giả thuyết vui nhộn. Không quá nặng nề tâm lý nhưng đủ tinh tế để mọi người bắt nhịp câu chuyện một cách tự nhiên nhất.`,
     features: [
-      '35 câu hỏi tình cảm xoay quanh 5 ngôn ngữ tình yêu',
-      'Tone màu hồng phấn lãng mạn, ngọt ngào',
-      'Chất liệu hộp quà cao cấp, có kèm thiệp viết lời chúc',
-      'Thích hợp làm quà tặng kỷ niệm ngày yêu hoặc ngày cưới'
+      '35 câu hỏi dí dỏm, tạo bầu không khí thoải mái ngay lập tức',
+      'Tone màu nâu cà phê ấm cúng, thiết kế nhỏ gọn bỏ túi áo',
+      'Hoàn hảo làm "icebreaker" cho các buổi gặp mặt nhóm',
+      'Thích hợp cho mọi lứa tuổi'
     ],
-    howToPlay: `Hai người ngồi đối diện nhau. Thay phiên nhau rút bài và lắng nghe người kia trả lời. Kết thúc mỗi câu hỏi bằng một cái ôm hoặc một lời cảm ơn.`,
+    howToPlay: `Mỗi người nhấp một ngụm cà phê, rút một lá bài và chia sẻ mẩu chuyện của mình. Luật chơi tự do, thoải mái!`,
     reviews: [
       {
-        name: 'Khánh Linh',
-        date: '12/10/2026',
+        name: 'Thanh Trúc',
+        date: '20/10/2026',
         rating: 5,
-        comment: 'Bạn trai mình vốn là người ít nói, nhưng nhờ bộ bài này mà hai đứa đã tâm sự được rất nhiều điều chưa từng nói trước đây.'
+        comment: 'Rất vui vẻ, không hề gượng gạo. Đi cà phê với đồng nghiệp mang theo bộ này nói chuyện rôm rả hẳn.'
       }
     ]
   },
   {
     id: 'bundle',
-    name: 'ChatterDeck Bundle - Trọn Bộ Sưu Tập',
-    subtitle: 'Combo tiết kiệm 30% sở hữu cả 4 phiên bản',
+    name: 'ChatterDeck Ultimate Collector Box',
+    subtitle: 'Trọn bộ 4 phiên bản trong hộp cứng Collector giới hạn',
     price: 799000,
-    originalPrice: 1126000,
+    originalPrice: 1116000,
     category: 'Combo',
-    cardCount: '155 lá bài',
+    cardCount: '184 lá bài',
     players: '2 - 10 người',
     duration: 'Tùy chỉnh',
     age: '16+',
-    badge: 'Tiết kiệm 30%',
+    badge: 'TIẾT KIỆM 30%',
     rating: 5.0,
-    reviewCount: 320,
-    gradient: 'from-violet-700 via-pink-600 to-amber-400',
-    cardAccent: '#7C3AED',
-    tagline: 'Trọn bộ 4 phiên bản ChatterDeck. Tiết kiệm 30% so với mua lẻ.',
-    description: 'Trọn bộ 4 phiên bản ChatterDeck gồm Original, Cà Phê, Deep Talk và Couple Edition trong hộp Collector sang trọng.',
-    longDescription: `Trọn vẹn mọi cung bậc cảm xúc với ChatterDeck Collector Bundle. Bạn sẽ có đầy đủ từ những câu hỏi làm nóng bầu không khí, câu chuyện đời thường bên ly cà phê, đến những tâm tư sâu kín và khoảnh khắc lãng mạn lứa đôi. Combo hoàn hảo nhất để sưu tập hoặc làm món quà quý giá cho những người trân quý.`,
+    reviewCount: 340,
+    gradient: 'bg-[#0A0A0A]',
+    cardAccent: '#C8102E',
+    tagline: 'Sở hữu trọn vẹn mọi cung bậc cảm xúc với mức giá ưu đãi nhất.',
+    description: 'Trọn bộ 4 phiên bản: Original, Deep Talk, Couples và Coffee Edition đặt trong hộp Collector đen tuyền mạ đỏ cao cấp.',
+    longDescription: `ChatterDeck Ultimate Collector Box là ấn phẩm hoàn hảo nhất dành cho những ai khao khát kết nối con người. Tập hợp hơn 180 câu hỏi từ làm quen, giải trí nhẹ nhàng đến thấu hiểu sâu sắc và lãng mạn lứa đôi. Tặng kèm sticker bộ nhận diện độc quyền và sổ tay ghi chép cảm xúc.`,
     features: [
-      'Bao gồm 4 bộ bài đầy đủ: Original, Cà Phê, Deep Talk và Couple',
-      'Tặng kèm hộp cứng Collector Box mạ kim loại cao cấp',
-      'Tiết kiệm hơn 327.000₫ so với mua từng bộ riêng lẻ',
-      'Miễn phí vận chuyển toàn quốc'
+      'Bao gồm đầy đủ 4 bộ bài: Original, Deep Talk, Couples và Coffee',
+      'Hộp cứng Collector bọc nhung đen mạ chữ đỏ sang trọng',
+      'Tặng kèm set sticker "WARNING: FEELINGS MAY ARISE" độc quyền',
+      'Tiết kiệm hơn 317.000₫ và miễn phí giao hàng toàn quốc'
     ],
-    howToPlay: `Bạn có thể chơi riêng từng bộ theo hoàn cảnh, hoặc trộn lẫn các chủ đề để tạo nên một hành trình cảm xúc phong phú và bất ngờ!`,
+    howToPlay: `Bạn có thể dùng riêng từng bộ tùy theo dịp, hoặc trộn lẫn các Level để tạo nên trải nghiệm kết nối bất tận!`,
     reviews: [
       {
         name: 'Đức Anh',
-        date: '24/10/2026',
+        date: '29/10/2026',
         rating: 5,
-        comment: 'Mua combo hời hơn hẳn, hộp đóng gói rất xịn mịn làm quà tặng bạn bè ai cũng khen nức nở.'
+        comment: 'Hộp bài quá đẹp, chất lượng in ấn đỉnh cao như bộ bài ngoại nhập. Mua làm quà tặng ai cũng mê.'
       }
+    ]
+  }
+]
+
+export const levelQuestions = [
+  {
+    level: 1,
+    levelTag: 'LEVEL 1',
+    name: 'CẢM NHẬN (PERCEPTION)',
+    subtitle: 'Chúng ta nghĩ gì về nhau qua trực giác ban đầu?',
+    description: 'Cấp độ 1 tập trung vào ấn tượng đầu tiên và cách chúng ta quan sát thế giới của người đối diện.',
+    questions: [
+      { id: 'l1-1', q: 'Ấn tượng đầu tiên của bạn về tôi là gì?', hint: 'Nói thật điều đầu tiên bạn chú ý khi gặp tôi.' },
+      { id: 'l1-2', q: 'Bạn nghĩ tôi thường chi tiền phung phí vào điều gì nhất?', hint: 'Dựa trên linh cảm hoặc phong cách của tôi.' },
+      { id: 'l1-3', q: 'Nếu tôi là một thể loại nhạc, theo bạn tôi là giai điệu gì?', hint: 'Hãy liên tưởng năng lượng của tôi với một bài hát.' },
+      { id: 'l1-4', q: 'Điều gì ở tôi làm bạn cảm thấy bất ngờ hoặc tò mò nhất?', hint: 'Một điểm khác biệt mà bạn chưa có dịp hỏi.' }
+    ]
+  },
+  {
+    level: 2,
+    levelTag: 'LEVEL 2',
+    name: 'KẾT NỐI (CONNECTION)',
+    subtitle: 'Bước qua lớp vỏ bọc để chạm vào sự chân thật bên trong.',
+    description: 'Cấp độ 2 đào sâu vào những câu hỏi đòi hỏi sự can đảm, thành thật và dễ tổn thương.',
+    questions: [
+      { id: 'l2-1', q: 'Điều gì bạn đang lo nghĩ quá mức (overthinking) dạo gần đây?', hint: 'Một nỗi bận tâm bạn chưa kể cùng ai.' },
+      { id: 'l2-2', q: 'Lời khen nào bạn luôn khao khát được nghe nhưng ít ai nói với bạn?', hint: 'Sự công nhận cho những nỗ lực thầm lặng.' },
+      { id: 'l2-3', q: 'Bạn cảm thấy được yêu thương và an toàn nhất khi nào?', hint: 'Một hành động nhỏ nhưng mang lại cảm giác bình yên.' },
+      { id: 'l2-4', q: 'Nỗi sợ lớn nhất của bạn ở thời điểm hiện tại là gì?', hint: 'Dũng cảm đối diện với những góc khuất trong lòng.' }
+    ]
+  },
+  {
+    level: 3,
+    levelTag: 'LEVEL 3',
+    name: 'SOI CHIẾU (REFLECTION)',
+    subtitle: 'Nhìn lại cuộc trò chuyện và sự gắn kết sau khi mở lòng.',
+    description: 'Cấp độ 3 giúp cả hai đúc kết bài học và nhìn nhận sự thấu hiểu vừa được tạo dựng.',
+    questions: [
+      { id: 'l3-1', q: 'Tôi đã vô tình dạy cho bạn điều gì về chính bản thân bạn hôm nay?', hint: 'Một bài học hoặc góc nhìn mới bạn nhận ra.' },
+      { id: 'l3-2', q: 'Nếu phải dùng đúng 1 từ để miêu tả tôi sau buổi nói chuyện này, bạn sẽ chọn từ gì?', hint: 'Từ ngữ mang nhiều năng lượng nhất.' },
+      { id: 'l3-3', q: 'Điều gì về tôi khiến bạn bất ngờ nhất sau khi chúng ta tâm sự?', hint: 'Điều hoàn toàn khác với suy nghĩ ban đầu của bạn.' },
+      { id: 'l3-4', q: 'Bạn nghĩ chúng ta giống nhau nhất ở điểm nào?', hint: 'Điểm tương đồng sâu sắc mà bạn vừa nhận ra.' }
+    ]
+  },
+  {
+    level: 4,
+    levelTag: 'FINAL CARD',
+    name: 'LÁ BÀI CUỐI CÙNG (FINAL NOTE)',
+    subtitle: 'Viết một lời nhắn gửi chân thành và chỉ mở khi đã về nhà.',
+    description: 'Lá bài đặc trưng của phong cách We\'re Not Really Strangers để lưu giữ mãi khoảnh khắc này.',
+    questions: [
+      { id: 'l4-1', q: 'Hãy viết cho đối phương một lời nhắn thật chân thành vào một mẩu giấy. Gấp lại và chỉ cho phép người ấy mở ra khi đã về đến nhà.', hint: 'Khoảnh khắc khép lại cuộc trò chuyện với dư âm đẹp nhất.' }
     ]
   }
 ]
@@ -190,24 +246,24 @@ Bộ bài bao gồm chất liệu giấy mỹ thuật cao cấp cán màng mờ 
 export const sampleQuestions = [
   {
     id: 1,
-    tag: 'Tự Vấn',
-    question: 'Điều gì khiến bạn mỉm cười hôm nay?',
-    backHint: 'Hãy nhớ lại một khoảnh khắc nhỏ bé nhưng mang lại cho bạn sự ấm áp.',
-    color: 'from-purple-500 to-indigo-600'
+    tag: 'LEVEL 1: CẢM NHẬN',
+    question: 'Ấn tượng đầu tiên của bạn về tôi là gì?',
+    backHint: 'Hãy chia sẻ thật lòng điều bạn chú ý nhất khi chúng ta lần đầu gặp gỡ.',
+    levelNum: '01'
   },
   {
     id: 2,
-    tag: 'Hồi Ức',
-    question: 'Nếu được quay lại quá khứ, bạn sẽ nói gì với chính mình?',
-    backHint: 'Dành một lời nhắn chân thành cho bản thân ở một thời điểm khó khăn.',
-    color: 'from-pink-500 to-rose-600'
+    tag: 'LEVEL 2: KẾT NỐI',
+    question: 'Điều gì bạn đang lo nghĩ quá mức (overthinking) dạo gần đây?',
+    backHint: 'Một nỗi bận tâm sâu kín mà bạn chưa từng kể với ai.',
+    levelNum: '02'
   },
   {
     id: 3,
-    tag: 'Gắn Kết',
-    question: 'Kỷ niệm đáng nhớ nhất với bạn bè là gì?',
-    backHint: 'Kể về lần cả nhóm cùng cười nghiêng ngả hoặc cùng nhau vượt qua thử thách.',
-    color: 'from-violet-600 to-pink-500'
+    tag: 'LEVEL 3: SOI CHIẾU',
+    question: 'Tôi đã vô tình dạy cho bạn điều gì về chính bạn hôm nay?',
+    backHint: 'Một góc nhìn mới hoặc bài học bạn nhận ra sau cuộc trò chuyện.',
+    levelNum: '03'
   }
 ]
 
@@ -215,26 +271,23 @@ export const testimonials = [
   {
     id: 1,
     author: 'Trần Minh Tâm',
-    role: 'Sinh viên ĐH Kinh tế',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
-    content: 'Trước đây tụi mình tụ tập thường mỗi đứa cắm mặt vào điện thoại lướt TikTok. Từ lúc có ChatterDeck, những buổi tụ họp thực sự trở thành những cuộc trò chuyện đáng nhớ.',
-    rating: 5
+    role: 'Sinh viên ĐH Kinh tế TP.HCM',
+    content: 'Trước đây tụi mình tụ tập thường mỗi đứa cắm mặt vào điện thoại lướt mạng xã hội. Từ lúc có ChatterDeck, những buổi cà phê thực sự trở thành những cuộc trò chuyện đáng nhớ.',
+    tag: 'BẠN BÈ'
   },
   {
     id: 2,
     author: 'Nguyễn Hải Đăng',
     role: 'Graphic Designer',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
-    content: 'Thiết kế tối giản và chất lượng hoàn thiện bài rất chỉn chu. Những câu hỏi không hề sến súa mà chạm đúng vào cảm xúc người trẻ chúng mình.',
-    rating: 5
+    content: 'Thiết kế tối giản phong cách WNRS cực kỳ đẹp và cuốn hút. Từng câu hỏi đều sắc sảo, không hề sáo rỗng hay gượng gạo.',
+    tag: 'THIẾT KẾ'
   },
   {
     id: 3,
     author: 'Lê Phương Thảo',
     role: 'Content Creator',
-    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80',
-    content: 'Mình đã mua tặng bạn trai nhân dịp kỷ niệm. Hai đứa ngồi tâm sự cả đêm, nhận ra còn rất nhiều điều đẹp đẽ về nhau mà trước giờ chưa có dịp thổ lộ.',
-    rating: 5
+    content: 'Mình mua tặng bạn trai nhân dịp kỷ niệm. Hai đứa ngồi tâm sự cả đêm, nhận ra còn rất nhiều điều đẹp đẽ về nhau mà trước giờ chưa có dịp thổ lộ.',
+    tag: 'CẶP ĐÔI'
   }
 ]
 
@@ -244,4 +297,3 @@ export const formatCurrency = (amount) => {
     currency: 'VND',
   }).format(amount)
 }
-
