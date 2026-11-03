@@ -43,25 +43,37 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 28s linear infinite;
+  animation: marquee 32s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
-/* WNRS Box Shadow & Card Aesthetics */
-.shadow-wnrs {
-  box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+/* ChatterDeck Signature Pastel Shadows */
+.shadow-chatter {
+  box-shadow: 4px 4px 0px 0px #1E1B4B;
 }
 
-.shadow-wnrs-red {
-  box-shadow: 4px 4px 0px 0px #C8102E;
+.shadow-chatter-purple {
+  box-shadow: 4px 4px 0px 0px #7C3AED;
 }
 
-.shadow-wnrs-hover:hover {
+.shadow-chatter-pink {
+  box-shadow: 4px 4px 0px 0px #EC4899;
+}
+
+.shadow-chatter-yellow {
+  box-shadow: 4px 4px 0px 0px #CA8A04;
+}
+
+.shadow-chatter-red {
+  box-shadow: 4px 4px 0px 0px #DC2626;
+}
+
+.shadow-chatter-hover:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+  box-shadow: 6px 6px 0px 0px #1E1B4B;
 }
 
 /* Floating animation */
@@ -76,4 +88,9 @@
 
 .animate-float-subtle {
   animation: float-subtle 4s ease-in-out infinite;
+}
+
+/* Secret Filter Revealing Effect for Red Lens */
+.revealed-secret {
+  filter: contrast(250%) saturate(200%);
 }

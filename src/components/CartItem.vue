@@ -29,30 +29,29 @@ const removeItem = () => {
 </script>
 
 <template>
-  <div class="py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-black/10 last:border-0">
+  <div class="py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-purple-100 last:border-0">
     
     <!-- Product Info & Mini Visual -->
     <div class="flex items-center gap-4 flex-1">
-      <!-- Mini WNRS Card Box Visual -->
       <RouterLink
         :to="`/product/${item.product.id}`"
-        class="w-16 h-20 sm:w-18 sm:h-24 rounded-xs border-2 border-black p-2 flex flex-col justify-between text-white shrink-0 shadow-sm transition-transform hover:scale-105"
+        class="w-16 h-20 sm:w-18 sm:h-24 rounded-2xl border-2 border-[#1E1B4B] p-2 flex flex-col justify-between text-white shrink-0 shadow-sm transition-transform hover:scale-105"
         :class="item.product.gradient"
       >
         <span class="text-[8px] font-mono tracking-widest uppercase opacity-80">CD</span>
         <div class="text-[9px] font-black uppercase text-center line-clamp-2 leading-tight">
-          {{ item.product.name.replace('ChatterDeck - ', '').replace('ChatterDeck ', '') }}
+          {{ item.product.name.replace('ChatterDeck - ', '') }}
         </div>
-        <span class="text-[8px] text-right font-mono uppercase">WNRS</span>
+        <span class="text-[8px] text-right font-mono uppercase">PASTEL</span>
       </RouterLink>
 
       <div class="space-y-1">
-        <span class="text-[10px] font-black text-[#C8102E] uppercase tracking-widest">
+        <span class="text-[10px] font-black text-[#7C3AED] uppercase tracking-wider">
           {{ item.product.category }}
         </span>
         <RouterLink
           :to="`/product/${item.product.id}`"
-          class="block text-sm sm:text-base font-black uppercase text-black hover:text-[#C8102E] transition-colors"
+          class="block text-sm sm:text-base font-black text-[#1E1B4B] hover:text-[#7C3AED] transition-colors"
         >
           {{ item.product.name }}
         </RouterLink>
@@ -66,20 +65,20 @@ const removeItem = () => {
     <div class="flex items-center justify-between w-full sm:w-auto gap-6 sm:gap-8 self-end sm:self-center">
       
       <!-- Quantity Incrementer -->
-      <div class="flex items-center border-2 border-black bg-white rounded-xs">
+      <div class="flex items-center border-2 border-[#1E1B4B] bg-white rounded-xl">
         <button
           @click="decrement"
-          class="w-8 h-8 flex items-center justify-center text-black hover:bg-neutral-100 font-black cursor-pointer"
+          class="w-8 h-8 flex items-center justify-center text-[#1E1B4B] hover:bg-purple-50 font-black cursor-pointer"
           title="Giảm số lượng"
         >
           -
         </button>
-        <span class="w-8 text-center text-xs font-black text-black select-none">
+        <span class="w-8 text-center text-xs font-black text-[#1E1B4B] select-none">
           {{ item.quantity }}
         </span>
         <button
           @click="increment"
-          class="w-8 h-8 flex items-center justify-center text-black hover:bg-neutral-100 font-black cursor-pointer"
+          class="w-8 h-8 flex items-center justify-center text-[#1E1B4B] hover:bg-purple-50 font-black cursor-pointer"
           title="Tăng số lượng"
         >
           +
@@ -88,7 +87,7 @@ const removeItem = () => {
 
       <!-- Item Total Price -->
       <div class="text-right min-w-[100px]">
-        <div class="text-sm sm:text-base font-black text-black">
+        <div class="text-sm sm:text-base font-black text-[#1E1B4B]">
           {{ formatCurrency(item.product.price * item.quantity) }}
         </div>
         <div class="text-[10px] font-mono text-neutral-400">
@@ -99,7 +98,7 @@ const removeItem = () => {
       <!-- Remove Button -->
       <button
         @click="removeItem"
-        class="p-2 text-neutral-400 hover:text-[#C8102E] transition-colors cursor-pointer"
+        class="p-2 text-neutral-400 hover:text-rose-500 transition-colors cursor-pointer"
         title="Xóa khỏi giỏ hàng"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

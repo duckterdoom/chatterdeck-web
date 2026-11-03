@@ -87,17 +87,17 @@ export function useCart() {
     return cart.value.reduce((sum, item) => sum + (item.product.price * item.quantity), 0)
   })
 
-  // Free shipping for orders 500k and above, else 30k
+  // Free shipping for orders 300k and above, else 30k
   const shippingFee = computed(() => {
     if (subtotal.value === 0) return 0
-    return subtotal.value >= 500000 ? 0 : 30000
+    return subtotal.value >= 300000 ? 0 : 30000
   })
 
   const total = computed(() => {
     return subtotal.value + shippingFee.value
   })
 
-  const freeShippingThreshold = 500000
+  const freeShippingThreshold = 300000
   const remainingForFreeShipping = computed(() => {
     const rem = freeShippingThreshold - subtotal.value
     return rem > 0 ? rem : 0

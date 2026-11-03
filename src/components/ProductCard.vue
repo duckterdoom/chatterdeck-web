@@ -20,52 +20,66 @@ const handleAddToCart = (e) => {
 </script>
 
 <template>
-  <div class="group relative flex flex-col bg-white rounded-lg border-2 border-black hover:shadow-wnrs transition-all duration-200 overflow-hidden">
+  <div class="group relative flex flex-col bg-white rounded-3xl border-2 border-[#1E1B4B] hover:shadow-chatter transition-all duration-200 overflow-hidden">
     
     <!-- Top Box Mockup Visual Link -->
-    <RouterLink :to="`/product/${product.id}`" class="relative block h-72 sm:h-80 bg-neutral-100 p-6 flex items-center justify-center border-b-2 border-black overflow-hidden">
+    <RouterLink :to="`/product/${product.id}`" class="relative block h-72 sm:h-80 bg-gradient-to-b from-[#F5F3FF] to-[#FAF8FF] p-4 flex items-center justify-center border-b-2 border-[#1E1B4B] overflow-hidden group/img">
       
       <!-- Badge Sticker -->
       <div v-if="product.badge" class="absolute top-3 left-3 z-10">
-        <span class="inline-flex items-center px-2.5 py-1 text-[10px] font-black uppercase tracking-widest bg-[#C8102E] text-white rounded-xs shadow-xs">
+        <span class="inline-flex items-center px-3 py-1 text-[10px] font-black uppercase tracking-wider bg-[#7C3AED] text-white rounded-full shadow-sm">
           {{ product.badge }}
         </span>
       </div>
 
       <!-- Card Count Tag -->
       <div class="absolute top-3 right-3 z-10">
-        <span class="inline-flex items-center px-2 py-0.5 text-[10px] font-mono font-bold bg-black text-white rounded-xs">
+        <span class="inline-flex items-center px-2.5 py-1 text-[10px] font-mono font-bold bg-[#1E1B4B] text-white rounded-full">
           {{ product.cardCount }}
         </span>
       </div>
 
-      <!-- 3D Box Mockup inspired by WNRS packaging -->
-      <div class="relative w-44 sm:w-48 h-56 sm:h-60 transform group-hover:scale-105 transition-transform duration-300">
+      <!-- Real Product Photograph -->
+      <div v-if="product.image" class="relative w-full h-full flex items-center justify-center overflow-hidden rounded-2xl bg-white">
+        <img
+          :src="product.image"
+          :alt="product.name"
+          class="w-full h-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-300"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-purple-950/20 via-transparent to-transparent pointer-events-none rounded-2xl"></div>
+      </div>
+
+      <!-- Fallback 3D Box Mockup for ChatterDeck packaging -->
+      <div v-else class="relative w-44 sm:w-48 h-56 sm:h-60 transform group-hover:scale-105 transition-transform duration-300">
         <!-- Back Depth Shadow -->
-        <div class="absolute inset-0 rounded-lg bg-black/30 transform translate-x-2 translate-y-2 blur-[1px]"></div>
+        <div class="absolute inset-0 rounded-2xl bg-purple-900/20 transform translate-x-2 translate-y-2 blur-[1px]"></div>
         
         <!-- Main Card Box Container -->
-        <div class="absolute inset-0 rounded-lg border-2 border-black p-5 flex flex-col justify-between text-white shadow-xl transition-all"
+        <div class="absolute inset-0 rounded-2xl border-2 border-[#1E1B4B] p-5 flex flex-col justify-between text-white shadow-xl transition-all"
              :class="product.gradient">
           
           <div class="flex justify-between items-center text-[9px] font-mono tracking-widest uppercase opacity-90">
             <span>CHATTERDECK</span>
-            <span>WNRS</span>
+            <span>MỖI LÁ BÀI</span>
           </div>
 
           <div class="text-center my-auto px-1 space-y-2">
-            <div class="w-8 h-0.5 bg-white mx-auto"></div>
-            <h4 class="text-base sm:text-lg font-black uppercase tracking-tight leading-tight">
-              {{ product.name.replace('ChatterDeck - ', '').replace('ChatterDeck ', '') }}
+            <img
+              src="/logo.jpg"
+              alt="ChatterDeck Logo"
+              class="w-10 h-10 mx-auto rounded-xl object-cover border border-white/50 shadow-xs bg-white"
+            />
+            <h4 class="text-base sm:text-lg font-black tracking-tight leading-tight">
+              {{ product.name.replace('ChatterDeck - ', '') }}
             </h4>
-            <div class="inline-block bg-white text-black px-2 py-0.5 text-[8px] font-black uppercase tracking-widest rounded-xs">
-              FEELINGS MAY ARISE
+            <div class="inline-block bg-white text-[#7C3AED] px-2 py-0.5 text-[8px] font-black uppercase tracking-wider rounded-full shadow-xs">
+              MỞ NGÀN CÂU CHUYỆN
             </div>
           </div>
 
           <div class="pt-2 border-t border-white/30 flex justify-between items-center text-[9px] font-mono uppercase opacity-90">
-            <span>{{ product.players }}</span>
-            <span>{{ product.age }}</span>
+            <span>👥 {{ product.players }}</span>
+            <span>⏱️ {{ product.duration }}</span>
           </div>
         </div>
       </div>
@@ -76,12 +90,12 @@ const handleAddToCart = (e) => {
     <div class="p-5 flex flex-col flex-1 justify-between bg-white space-y-4">
       <div class="space-y-1.5">
         <div class="flex items-center justify-between text-xs text-neutral-500 font-mono">
-          <span class="uppercase font-bold text-[#C8102E]">{{ product.category }}</span>
-          <span class="flex items-center gap-1 text-black font-bold">★ {{ product.rating }} ({{ product.reviewCount }})</span>
+          <span class="uppercase font-bold text-[#7C3AED]">{{ product.category }}</span>
+          <span class="flex items-center gap-1 text-[#1E1B4B] font-bold">★ {{ product.rating }} ({{ product.reviewCount }})</span>
         </div>
 
-        <RouterLink :to="`/product/${product.id}`" class="block group-hover:text-[#C8102E] transition-colors">
-          <h3 class="text-base sm:text-lg font-black text-black tracking-tight uppercase leading-snug">
+        <RouterLink :to="`/product/${product.id}`" class="block group-hover:text-[#7C3AED] transition-colors">
+          <h3 class="text-base sm:text-lg font-black text-[#1E1B4B] tracking-tight leading-snug">
             {{ product.name }}
           </h3>
         </RouterLink>
@@ -92,9 +106,9 @@ const handleAddToCart = (e) => {
       </div>
 
       <!-- Price & Add to Cart Action -->
-      <div class="pt-3 border-t border-black/10 flex items-center justify-between gap-3">
+      <div class="pt-3 border-t border-purple-100 flex items-center justify-between gap-3">
         <div class="flex flex-col">
-          <span class="text-base sm:text-lg font-black text-black tracking-tight">
+          <span class="text-base sm:text-lg font-black text-[#1E1B4B] tracking-tight">
             {{ formatCurrency(product.price) }}
           </span>
           <span v-if="product.originalPrice" class="text-xs text-neutral-400 line-through">
@@ -104,9 +118,9 @@ const handleAddToCart = (e) => {
 
         <button
           @click="handleAddToCart"
-          class="px-4 py-2.5 bg-black hover:bg-[#C8102E] text-white text-xs font-black uppercase tracking-wider rounded-xs transition-colors duration-150 flex items-center gap-1.5 cursor-pointer"
+          class="px-4 py-2 bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-black uppercase tracking-wider rounded-xl shadow-sm hover:shadow-chatter transition-all cursor-pointer flex items-center gap-1.5 shrink-0"
         >
-          <span>+ THÊM</span>
+          <span>+ THÊM VÀO GIỎ</span>
         </button>
       </div>
     </div>
