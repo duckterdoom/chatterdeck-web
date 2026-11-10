@@ -33,12 +33,17 @@ if (typeof window !== 'undefined') {
 }
 
 export function useCart() {
+  const hideToast = () => {
+    toastMessage.value = ''
+    if (toastTimer) clearTimeout(toastTimer)
+  }
+
   const showToast = (message) => {
     toastMessage.value = message
     if (toastTimer) clearTimeout(toastTimer)
     toastTimer = setTimeout(() => {
       toastMessage.value = ''
-    }, 3000)
+    }, 4500)
   }
 
   const addToCart = (product, quantity = 1) => {
@@ -106,6 +111,8 @@ export function useCart() {
   return {
     cart,
     toastMessage,
+    showToast,
+    hideToast,
     addToCart,
     removeFromCart,
     updateQuantity,

@@ -30,15 +30,30 @@ const handlePlaceOrder = () => {
   // Generate mock order number
   const orderNumber = 'CD-' + Math.floor(100000 + Math.random() * 900000)
   
+  // Calculate estimated delivery: 2 - 3 business days from today
+  const now = new Date()
+  const dStart = new Date(now.getTime() + 2 * 24 * 60 * 60 * 1000)
+  const dEnd = new Date(now.getTime() + 4 * 24 * 60 * 60 * 1000)
+  const formatDate = (d) => `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`
+  const estimatedDelivery = `${formatDate(dStart)} – ${formatDate(dEnd)}`
+
   // Save order info to sessionStorage for success page
   const orderDetails = {
     orderNumber,
     customer: { ...form.value },
     paymentMethod: paymentMethod.value,
-    items: [...cart.value],
+    items: cart.value.map(item => ({
+      id: item.product.id,
+      name: item.product.name,
+      price: item.product.price,
+      quantity: item.quantity,
+      image: item.product.image,
+      badge: item.product.badge
+    })),
     subtotal: subtotal.value,
     shippingFee: shippingFee.value,
     total: total.value,
+    estimatedDelivery,
     createdAt: new Date().toLocaleString('vi-VN')
   }
   
@@ -265,12 +280,18 @@ const handlePlaceOrder = () => {
               class="pt-3 first:pt-0 flex items-center justify-between gap-3 text-xs"
             >
               <div class="flex items-center gap-3">
-                <div class="w-8 h-10 rounded-xl border border-[#1E1B4B] flex items-center justify-center text-white text-[9px] font-bold shadow-xs shrink-0" :class="item.product.gradient">
+                <img
+                  v-if="item.product.image"
+                  :src="item.product.image"
+                  :alt="item.product.name"
+                  class="w-10 h-10 object-cover rounded-xl border border-purple-200 shrink-0"
+                />
+                <div v-else class="w-10 h-10 rounded-xl border border-[#1E1B4B] flex items-center justify-center text-white text-[9px] font-bold shadow-xs shrink-0" :class="item.product.gradient">
                   CD
                 </div>
                 <div>
                   <div class="font-black text-[#1E1B4B] line-clamp-1">{{ item.product.name }}</div>
-                  <div class="text-neutral-400 font-mono">SL: {{ item.quantity }}</div>
+                  <div class="text-neutral-400 font-mono text-[11px]">SL: {{ item.quantity }} × {{ formatCurrency(item.product.price) }}</div>
                 </div>
               </div>
               <div class="font-black text-[#1E1B4B] shrink-0 font-mono">
@@ -279,22 +300,28 @@ const handlePlaceOrder = () => {
             </div>
           </div>
 
-          <!-- Price Calculations -->
+          <!-- Price Calculations (Rõ ràng phí ship trước khi thanh toán) -->
           <div class="space-y-3 text-xs font-black uppercase tracking-wider pt-4 border-t-2 border-purple-100">
             <div class="flex items-center justify-between text-neutral-600">
               <span>TẠM TÍNH</span>
-              <span class="text-[#1E1B4B]">{{ formatCurrency(subtotal) }}</span>
+              <span class="text-[#1E1B4B] font-mono text-sm">{{ formatCurrency(subtotal) }}</span>
             </div>
 
             <div class="flex items-center justify-between text-neutral-600">
-              <span>PHÍ VẬN CHUYỂN</span>
-              <span v-if="shippingFee === 0" class="text-emerald-600">MIỄN PHÍ</span>
-              <span v-else class="text-[#1E1B4B]">{{ formatCurrency(shippingFee) }}</span>
+              <div class="flex flex-col">
+                <span>PHÍ VẬN CHUYỂN TOÀN QUỐC</span>
+                <span class="text-[10px] text-purple-600 font-normal lowercase">(miễn phí với đơn từ 300.000₫)</span>
+              </div>
+              <span v-if="shippingFee === 0" class="text-emerald-600 font-black">MIỄN PHÍ (FREESHIP)</span>
+              <span v-else class="text-[#1E1B4B] font-mono text-sm">{{ formatCurrency(shippingFee) }}</span>
             </div>
 
-            <div class="pt-4 border-t-2 border-purple-100 flex items-baseline justify-between">
-              <span class="text-sm text-[#1E1B4B]">TỔNG THANH TOÁN</span>
-              <span class="text-2xl text-[#7C3AED]">{{ formatCurrency(total) }}</span>
+            <div class="pt-4 border-t-2 border-purple-100 flex items-baseline justify-between bg-purple-50/60 p-3 rounded-2xl">
+              <div>
+                <span class="text-xs text-[#1E1B4B] font-black block">TỔNG THANH TOÁN</span>
+                <span class="text-[10px] text-neutral-500 font-mono lowercase">(đã bao gồm phí ship)</span>
+              </div>
+              <span class="text-2xl text-[#7C3AED] font-mono font-black">{{ formatCurrency(total) }}</span>
             </div>
           </div>
 
@@ -304,7 +331,7 @@ const handlePlaceOrder = () => {
             :disabled="isSubmitting"
             class="w-full py-4 px-6 bg-[#7C3AED] hover:bg-[#6D28D9] disabled:bg-neutral-400 text-white font-black text-xs uppercase tracking-wider rounded-2xl shadow-chatter transition-colors flex items-center justify-center gap-2 cursor-pointer"
           >
-            <span v-if="!isSubmitting">HOÀN TẤT ĐẶT HÀNG →</span>
+            <span v-if="!isSubmitting">XÁC NHẬN ĐẶT HÀNG ({{ formatCurrency(total) }}) →</span>
             <span v-else>ĐANG XỬ LÝ...</span>
           </button>
 

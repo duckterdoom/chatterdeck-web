@@ -1,15 +1,43 @@
 <script setup>
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRoute } from 'vue-router'
+
+const route = useRoute()
 </script>
 
 <template>
   <div class="min-h-screen bg-[#FDFCFE] py-12 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-4xl mx-auto space-y-8">
+    <div class="max-w-4xl mx-auto space-y-6">
       
+      <!-- Top Policy Navigation Tabs -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-2 bg-purple-50/80 rounded-2xl border-2 border-purple-200">
+        <RouterLink
+          to="/chinh-sach/giao-hang"
+          class="text-center py-3 px-4 rounded-xl text-xs font-black uppercase tracking-wider transition-all"
+          :class="route.path === '/chinh-sach/giao-hang' ? 'bg-[#7C3AED] text-white shadow-sm' : 'text-neutral-700 hover:bg-white'"
+        >
+          📦 Vận chuyển & Giao hàng
+        </RouterLink>
+        <RouterLink
+          to="/chinh-sach/doi-tra"
+          class="text-center py-3 px-4 rounded-xl text-xs font-black uppercase tracking-wider transition-all relative flex items-center justify-center gap-1.5"
+          :class="route.path === '/chinh-sach/doi-tra' ? 'bg-[#7C3AED] text-white shadow-sm' : 'text-neutral-700 hover:bg-white'"
+        >
+          <span>🔄 Đổi trả 14 ngày (Cả đổi ý)</span>
+          <span class="text-[9px] bg-rose-500 text-white px-1.5 py-0.2 rounded-full font-bold">MỚI</span>
+        </RouterLink>
+        <RouterLink
+          to="/chinh-sach/bao-mat"
+          class="text-center py-3 px-4 rounded-xl text-xs font-black uppercase tracking-wider transition-all"
+          :class="route.path === '/chinh-sach/bao-mat' ? 'bg-[#7C3AED] text-white shadow-sm' : 'text-neutral-700 hover:bg-white'"
+        >
+          🔒 Bảo mật dữ liệu
+        </RouterLink>
+      </div>
+
       <!-- Top Notice Banner -->
       <div class="bg-purple-100 border-2 border-purple-200 rounded-2xl p-4 text-[#7C3AED] text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-xs text-center">
         <span>🔒</span>
-        <span>CHATTERDECK — CAM KẾT BẢO MẬT THÔNG TIN KHÁCH HÀNG</span>
+        <span>CHATTERDECK — CAM KẾT BẢO MẬT THÔNG TIN KHÁCH HÀNG TUYỆT ĐỐI</span>
       </div>
 
       <!-- Main Policy Document Box -->

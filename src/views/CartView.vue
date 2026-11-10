@@ -18,7 +18,7 @@ const {
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#FDFCFE] py-12 px-4 sm:px-6 lg:px-8">
+  <div class="min-h-screen bg-[#FDFCFE] py-12 pb-28 lg:pb-12 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto space-y-8">
       
       <!-- Page Title -->
@@ -96,21 +96,27 @@ const {
 
           <div class="space-y-3 text-xs uppercase font-bold tracking-wider">
             <div class="flex items-center justify-between text-neutral-600">
-              <span>TẠM TÍNH</span>
-              <span class="font-black text-[#1E1B4B]">{{ formatCurrency(subtotal) }}</span>
+              <span>TẠM TÍNH TIỀN HÀNG</span>
+              <span class="font-black text-[#1E1B4B] font-mono text-sm">{{ formatCurrency(subtotal) }}</span>
             </div>
 
+            <!-- Clear Delivery Fee Breakdown (Khắc phục lỗi không thấy phí giao hàng) -->
             <div class="flex items-center justify-between text-neutral-600">
-              <span>PHÍ VẬN CHUYỂN</span>
+              <div class="flex flex-col">
+                <span>PHÍ GIAO HÀNG TOÀN QUỐC</span>
+                <span class="text-[10px] text-purple-600 font-normal lowercase">(freeship từ 300.000₫)</span>
+              </div>
               <span v-if="shippingFee === 0" class="font-black text-emerald-600">MIỄN PHÍ</span>
-              <span v-else class="font-black text-[#1E1B4B]">{{ formatCurrency(shippingFee) }}</span>
+              <span v-else class="font-black text-[#1E1B4B] font-mono text-sm">{{ formatCurrency(shippingFee) }}</span>
             </div>
 
-            <div class="pt-4 border-t-2 border-purple-100 flex items-baseline justify-between">
-              <span class="text-sm font-black text-[#1E1B4B]">TỔNG CỘNG</span>
+            <div class="pt-4 border-t-2 border-purple-100 flex items-baseline justify-between bg-purple-50/70 p-3 rounded-2xl">
+              <div>
+                <span class="text-xs font-black text-[#1E1B4B] block">TỔNG CỘNG</span>
+                <span class="text-[9px] text-neutral-500 font-mono lowercase">(đã bao gồm phí ship)</span>
+              </div>
               <div class="text-right">
-                <span class="text-2xl font-black text-[#7C3AED]">{{ formatCurrency(total) }}</span>
-                <div class="text-[9px] text-neutral-400 font-mono">(ĐÃ BAO GỒM VAT)</div>
+                <span class="text-2xl font-black text-[#7C3AED] font-mono">{{ formatCurrency(total) }}</span>
               </div>
             </div>
           </div>
@@ -118,9 +124,9 @@ const {
           <!-- Checkout CTA Button -->
           <RouterLink
             to="/checkout"
-            class="w-full py-4 bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-black uppercase tracking-wider rounded-2xl shadow-chatter transition-all flex items-center justify-center gap-2 text-center block"
+            class="w-full py-4 bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-black uppercase tracking-wider rounded-2xl shadow-chatter transition-all flex items-center justify-center gap-2 text-center block cursor-pointer"
           >
-            <span>TIẾN HÀNH THANH TOÁN →</span>
+            <span>TIẾN HÀNH THANH TOÁN ({{ formatCurrency(total) }}) →</span>
           </RouterLink>
 
           <!-- Security Badges -->
@@ -155,6 +161,28 @@ const {
         </RouterLink>
       </div>
 
+    </div>
+
+    <!-- Sticky Bottom Checkout Bar for Mobile (Khắc phục lỗi nút thanh toán bị ẩn trên điện thoại) -->
+    <div
+      v-if="cart.length > 0"
+      class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t-2 border-[#1E1B4B] p-3 px-4 shadow-[0_-8px_20px_rgba(0,0,0,0.1)] flex items-center justify-between gap-3"
+    >
+      <div>
+        <div class="text-[10px] uppercase font-bold text-neutral-500">
+          Tổng cộng <span class="font-normal text-purple-600">({{ shippingFee === 0 ? 'Freeship' : 'Ship 30k' }})</span>:
+        </div>
+        <div class="text-lg font-black text-[#7C3AED] font-mono leading-tight">
+          {{ formatCurrency(total) }}
+        </div>
+      </div>
+
+      <RouterLink
+        to="/checkout"
+        class="py-3 px-5 bg-[#7C3AED] active:bg-[#6D28D9] text-white text-xs font-black uppercase tracking-wider rounded-xl shadow-chatter shrink-0 flex items-center gap-1.5"
+      >
+        <span>THANH TOÁN →</span>
+      </RouterLink>
     </div>
   </div>
 </template>

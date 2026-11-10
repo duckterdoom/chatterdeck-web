@@ -6,13 +6,20 @@ import { useCart } from '../composables/useCart'
 const route = useRoute()
 const { itemCount } = useCart()
 const mobileMenuOpen = ref(false)
+const policyDropdownOpen = ref(false)
 
 const navLinks = [
   { name: 'CỬA HÀNG', path: '/shop' },
   { name: 'CHỦ ĐỀ THẺ', path: '/#chu-de' },
   { name: 'RÚT BÀI ONLINE', path: '/#rut-bai' },
   { name: 'VỀ CHÚNG TÔI', path: '/#cau-chuyen' },
-  { name: 'CHÍNH SÁCH', path: '/chinh-sach/giao-hang' }
+  { name: 'LIÊN HỆ', path: '/#lien-he' }
+]
+
+const policyLinks = [
+  { name: '📦 Chính sách giao hàng & Freeship', path: '/chinh-sach/giao-hang' },
+  { name: '🔄 Chính sách đổi trả 14 ngày (kể cả đổi ý)', path: '/chinh-sach/doi-tra' },
+  { name: '🔒 Chính sách bảo mật thông tin', path: '/chinh-sach/bao-mat' }
 ]
 
 const toggleMobileMenu = () => {
@@ -90,7 +97,7 @@ const closeMobileMenu = () => {
         </div>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center gap-8">
+        <nav class="hidden md:flex items-center gap-7">
           <RouterLink
             v-for="link in navLinks"
             :key="link.name"
@@ -104,6 +111,42 @@ const closeMobileMenu = () => {
               class="absolute bottom-0 left-0 w-full h-[3px] bg-[#7C3AED] rounded-full"
             ></span>
           </RouterLink>
+
+          <!-- Policies Dropdown Menu on Desktop -->
+          <div
+            class="relative"
+            @mouseenter="policyDropdownOpen = true"
+            @mouseleave="policyDropdownOpen = false"
+          >
+            <button
+              class="text-xs font-black uppercase tracking-wider transition-colors duration-150 py-1 hover:text-[#7C3AED] flex items-center gap-1 cursor-pointer"
+              :class="route.path.startsWith('/chinh-sach') ? 'text-[#7C3AED]' : 'text-neutral-700'"
+            >
+              <span>CHÍNH SÁCH</span>
+              <svg class="w-3.5 h-3.5 transition-transform" :class="{ 'rotate-180': policyDropdownOpen }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <!-- Dropdown Flyout -->
+            <transition name="fade">
+              <div
+                v-show="policyDropdownOpen"
+                class="absolute left-0 mt-1 w-72 bg-white rounded-2xl shadow-xl border-2 border-purple-200 p-2 z-50 space-y-1"
+              >
+                <RouterLink
+                  v-for="p in policyLinks"
+                  :key="p.path"
+                  :to="p.path"
+                  class="block px-3 py-2 rounded-xl text-xs font-bold text-neutral-800 hover:bg-purple-50 hover:text-[#7C3AED] transition-colors"
+                  :class="{ 'bg-purple-50 text-[#7C3AED]': route.path === p.path }"
+                  @click="policyDropdownOpen = false"
+                >
+                  {{ p.name }}
+                </RouterLink>
+              </div>
+            </transition>
+          </div>
         </nav>
 
         <!-- Right Side: Cart + Mobile Hamburger -->
@@ -154,12 +197,34 @@ const closeMobileMenu = () => {
         :key="link.name"
         :to="link.path"
         @click="closeMobileMenu"
-        class="block py-2.5 text-sm font-black uppercase tracking-wider border-b border-purple-50 text-neutral-800 hover:text-[#7C3AED]"
+        class="block py-2 text-sm font-black uppercase tracking-wider border-b border-purple-50 text-neutral-800 hover:text-[#7C3AED]"
       >
         {{ link.name }}
       </RouterLink>
+
+      <!-- Policies Section in Mobile Menu -->
+      <div class="pt-1 pb-2 border-b border-purple-50 space-y-1.5">
+        <div class="text-[10px] font-black uppercase tracking-wider text-purple-600">
+          CHÍNH SÁCH BÁN HÀNG & ĐỔI TRẢ
+        </div>
+        <RouterLink
+          v-for="p in policyLinks"
+          :key="p.path"
+          :to="p.path"
+          @click="closeMobileMenu"
+          class="block py-1 pl-2 text-xs font-bold text-neutral-700 hover:text-[#7C3AED]"
+        >
+          {{ p.name }}
+        </RouterLink>
+      </div>
+
+      <!-- Quick Contact in Mobile Menu -->
+      <div class="py-2 flex items-center justify-between text-xs bg-purple-50 p-3 rounded-xl border border-purple-100">
+        <span class="font-bold text-[#1E1B4B]">Hotline tư vấn:</span>
+        <a href="tel:0988123456" class="font-black text-[#7C3AED]">0988.123.456</a>
+      </div>
       
-      <div class="pt-2">
+      <div class="pt-1">
         <RouterLink
           to="/product/chatterdeck-standard"
           @click="closeMobileMenu"
