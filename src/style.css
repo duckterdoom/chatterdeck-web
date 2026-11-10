@@ -94,3 +94,19 @@
 .revealed-secret {
   filter: contrast(250%) saturate(200%);
 }
+
+/* Ẩn triệt để Netlify Drawer / Feedback Widget / Badge tự động chèn ở góc màn hình */
+netlify-drawer,
+[data-netlify-drawer],
+#netlify-drawer,
+iframe[src*="netlify"],
+iframe[title*="Netlify"],
+div[id*="netlify-drawer"],
+div[class*="netlify-drawer"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}

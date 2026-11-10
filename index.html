@@ -8,6 +8,23 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <style>
+      /* Ẩn triệt để Netlify Drawer / Feedback Widget / Badge */
+      netlify-drawer,
+      [data-netlify-drawer],
+      #netlify-drawer,
+      iframe[src*="netlify"],
+      iframe[title*="Netlify"],
+      div[id*="netlify-drawer"],
+      div[class*="netlify-drawer"] {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        width: 0 !important;
+        height: 0 !important;
+      }
+    </style>
   </head>
   <body class="bg-[#FDFCFE] text-[#1E1B4B] antialiased selection:bg-[#7C3AED] selection:text-white font-sans">
     <div id="app"></div>
