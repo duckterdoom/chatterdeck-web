@@ -587,7 +587,7 @@ const handleSubscribe = () => {
               to="/product/combo-ban-be"
               class="inline-block px-8 py-4 bg-amber-400 hover:bg-white text-[#1E1B4B] font-black text-xs sm:text-sm uppercase tracking-wider rounded-2xl shadow-chatter transition-all"
             >
-              SỞ HỮU COMBO 299.000₫ →
+              SỞ HỮU COMBO 149.000₫ →
             </RouterLink>
           </div>
         </div>

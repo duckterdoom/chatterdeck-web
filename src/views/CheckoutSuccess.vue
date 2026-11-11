@@ -123,10 +123,10 @@ onMounted(() => {
                   </div>
                   <div>
                     <h3 class="font-black text-[#1E1B4B]">Bộ bài ChatterDeck Tiêu Chuẩn</h3>
-                    <div class="text-neutral-500 text-[11px]">SL: 1 × 199.000₫</div>
+                    <div class="text-neutral-500 text-[11px]">SL: 1 × 129.000₫</div>
                   </div>
                 </div>
-                <div class="font-black text-[#1E1B4B] font-mono text-sm">199.000₫</div>
+                <div class="font-black text-[#1E1B4B] font-mono text-sm">129.000₫</div>
               </div>
             </template>
           </div>
@@ -167,7 +167,7 @@ onMounted(() => {
             </div>
             <div class="flex items-center justify-between text-neutral-600">
               <span>Tạm tính tiền hàng:</span>
-              <span class="font-mono">{{ order ? formatCurrency(order.subtotal) : '199.000₫' }}</span>
+              <span class="font-mono">{{ order ? formatCurrency(order.subtotal) : '129.000₫' }}</span>
             </div>
             <div class="flex items-center justify-between text-neutral-600">
               <span>Phí vận chuyển:</span>
@@ -176,7 +176,7 @@ onMounted(() => {
             </div>
             <div class="pt-2 border-t border-purple-200 flex items-center justify-between font-black text-sm text-[#1E1B4B]">
               <span>TỔNG THANH TOÁN:</span>
-              <span class="text-[#7C3AED] font-mono text-lg">{{ order ? formatCurrency(order.total) : '199.000₫' }}</span>
+              <span class="text-[#7C3AED] font-mono text-lg">{{ order ? formatCurrency(order.total) : '159.000₫' }}</span>
             </div>
           </div>
         </div>

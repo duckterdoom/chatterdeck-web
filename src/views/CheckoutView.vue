@@ -1,14 +1,17 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useRouter, RouterLink } from 'vue-router'
 import { useCart } from '../composables/useCart'
+import { useAuth } from '../composables/useAuth'
 import { formatCurrency } from '../data/products'
 
 const router = useRouter()
-const { cart, subtotal, shippingFee, total, clearCart } = useCart()
+const { cart, subtotal, shippingFee, total, clearCart, showToast } = useCart()
+const { user, isLoggedIn } = useAuth()
 
 const paymentMethod = ref('cod') // 'cod' | 'bank'
 const isSubmitting = ref(false)
+const mockQrConfirmed = ref(false)
 
 const form = ref({
   fullName: '',
@@ -18,6 +21,59 @@ const form = ref({
   city: 'TP. Hồ Chí Minh',
   note: ''
 })
+
+onMounted(() => {
+  if (isLoggedIn.value && user.value) {
+    if (!form.value.fullName) form.value.fullName = user.value.fullName
+    if (!form.value.phone) form.value.phone = user.value.phone
+    if (!form.value.email) form.value.email = user.value.email
+  }
+})
+
+// Deterministic realistic 21x21 QR matrix for mock VietQR payment code
+const qrCells = (() => {
+  const size = 21
+  const cells = []
+  const isFinder = (r, c, top, left) => {
+    const dr = r - top
+    const dc = c - left
+    if (dr < 0 || dr > 6 || dc < 0 || dc > 6) return null
+    if (dr === 0 || dr === 6 || dc === 0 || dc === 6) return true
+    if (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4) return true
+    return false
+  }
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      // Leave 5x5 center space for brand icon
+      if (r >= 8 && r <= 12 && c >= 8 && c <= 12) continue
+      const f1 = isFinder(r, c, 0, 0)
+      const f2 = isFinder(r, c, 0, 14)
+      const f3 = isFinder(r, c, 14, 0)
+      if (f1 !== null) { if (f1) cells.push({ r, c }); continue }
+      if (f2 !== null) { if (f2) cells.push({ r, c }); continue }
+      if (f3 !== null) { if (f3) cells.push({ r, c }); continue }
+      // Separator blank ring around finders
+      if ((r <= 7 && c <= 7) || (r <= 7 && c >= 13) || (r >= 13 && c <= 7)) continue
+      // Timing patterns
+      if (r === 6 || c === 6) {
+        if ((r + c) % 2 === 0) cells.push({ r, c })
+        continue
+      }
+      // Pseudo-random data modules
+      if (((r * 17 + c * 31 + r * c) % 5) < 2 || ((r * 7 + c * 13) % 3 === 0)) {
+        cells.push({ r, c })
+      }
+    }
+  }
+  return cells
+})()
+
+const copyBankText = (text, label) => {
+  if (typeof navigator !== 'undefined' && navigator.clipboard) {
+    navigator.clipboard.writeText(text).catch(() => {})
+  }
+  showToast(`Đã sao chép ${label}: ${text}`)
+}
 
 const handlePlaceOrder = () => {
   if (!form.value.fullName || !form.value.phone || !form.value.address) {
@@ -243,20 +299,102 @@ const handlePlaceOrder = () => {
                 </div>
               </label>
 
-              <!-- Bank Transfer Details -->
-              <div v-if="paymentMethod === 'bank'" class="p-4 bg-purple-50/70 rounded-2xl border-2 border-purple-200 text-xs space-y-2 mt-3 font-mono">
-                <div class="font-black text-[#1E1B4B] uppercase pb-1 border-b border-purple-200">
-                  THÔNG TIN TÀI KHOẢN NGÂN HÀNG (MÔ PHỎNG):
+              <!-- Bank Transfer Details with Mock VietQR Code -->
+              <div v-if="paymentMethod === 'bank'" class="p-4 sm:p-5 bg-purple-50/70 rounded-2xl border-2 border-purple-200 text-xs space-y-4 mt-3">
+                <div class="flex items-center justify-between border-b border-purple-200 pb-2">
+                  <span class="font-black text-[#1E1B4B] uppercase">
+                    QUÉT MÃ QR CHUYỂN KHOẢN (MÔ PHỎNG)
+                  </span>
+                  <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full border border-amber-300">
+                    Demo VietQR
+                  </span>
                 </div>
-                <div class="grid grid-cols-2 gap-2 text-neutral-700">
-                  <div>Ngân hàng:</div>
-                  <div class="font-bold text-[#1E1B4B]">MB Bank (Quân Đội)</div>
-                  <div>Số tài khoản:</div>
-                  <div class="font-bold text-[#7C3AED]">0388 999 888</div>
-                  <div>Chủ tài khoản:</div>
-                  <div class="font-bold text-[#1E1B4B]">CHATTERDECK VIETNAM</div>
-                  <div>Nội dung CK:</div>
-                  <div class="font-bold text-[#7C3AED]">CHATTERDECK + SĐT</div>
+
+                <div class="flex flex-col sm:flex-row items-center gap-5">
+                  <!-- Mock VietQR Frame -->
+                  <div class="bg-white p-3.5 rounded-2xl border-2 border-[#1E1B4B] shadow-sm text-center space-y-2 shrink-0 w-48">
+                    <div class="flex items-center justify-between text-[10px] font-black pb-1 border-b border-purple-100">
+                      <span class="text-rose-600">Viet<span class="text-blue-700">QR</span></span>
+                      <span class="text-[#1E1B4B]">MB Bank</span>
+                    </div>
+
+                    <!-- SVG QR Matrix -->
+                    <div class="relative w-36 h-36 mx-auto bg-white p-1">
+                      <svg viewBox="0 0 21 21" class="w-full h-full" shape-rendering="crispEdges">
+                        <rect width="21" height="21" fill="#ffffff" />
+                        <rect
+                          v-for="(cell, idx) in qrCells"
+                          :key="idx"
+                          :x="cell.c"
+                          :y="cell.r"
+                          width="1"
+                          height="1"
+                          fill="#1E1B4B"
+                        />
+                      </svg>
+                      <!-- Center ChatterDeck Badge -->
+                      <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div class="w-8 h-8 rounded-lg bg-white p-0.5 border border-[#7C3AED] shadow-xs flex items-center justify-center">
+                          <img src="/logo.jpg" alt="CD" class="w-full h-full object-cover rounded-md" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="text-[10px] text-neutral-500 font-semibold leading-tight">
+                      Mở App Ngân hàng / MoMo để quét mã mô phỏng
+                    </div>
+                  </div>
+
+                  <!-- Bank Info + Copy Buttons -->
+                  <div class="flex-1 w-full space-y-2.5 font-mono">
+                    <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-purple-100">
+                      <span class="text-neutral-500">Ngân hàng:</span>
+                      <span class="font-bold text-[#1E1B4B]">MB Bank (Quân Đội)</span>
+                    </div>
+
+                    <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-purple-100">
+                      <span class="text-neutral-500">Số TK:</span>
+                      <div class="flex items-center gap-2">
+                        <span class="font-black text-[#7C3AED]">0388 999 888</span>
+                        <button
+                          type="button"
+                          @click="copyBankText('0388999888', 'Số tài khoản')"
+                          class="text-[10px] px-2 py-0.5 bg-purple-100 hover:bg-purple-200 text-[#7C3AED] rounded-md font-sans font-bold cursor-pointer"
+                        >
+                          Copy
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-purple-100">
+                      <span class="text-neutral-500">Chủ TK:</span>
+                      <span class="font-bold text-[#1E1B4B]">CHATTERDECK VIETNAM</span>
+                    </div>
+
+                    <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-purple-100">
+                      <span class="text-neutral-500">Số tiền:</span>
+                      <span class="font-black text-rose-600 text-sm">{{ formatCurrency(total) }}</span>
+                    </div>
+
+                    <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-purple-100">
+                      <span class="text-neutral-500">Nội dung:</span>
+                      <div class="flex items-center gap-2">
+                        <span class="font-bold text-[#7C3AED]">CHATTERDECK {{ form.phone || 'SDT' }}</span>
+                        <button
+                          type="button"
+                          @click="copyBankText(`CHATTERDECK ${form.phone || 'SDT'}`, 'Nội dung CK')"
+                          class="text-[10px] px-2 py-0.5 bg-purple-100 hover:bg-purple-200 text-[#7C3AED] rounded-md font-sans font-bold cursor-pointer"
+                        >
+                          Copy
+                        </button>
+                      </div>
+                    </div>
+
+                    <label class="flex items-center gap-2 pt-1 font-sans text-xs font-bold text-[#1E1B4B] cursor-pointer">
+                      <input type="checkbox" v-model="mockQrConfirmed" class="accent-[#7C3AED] w-4 h-4" />
+                      <span>Tôi đã quét mã / Xác nhận chuyển khoản mô phỏng</span>
+                    </label>
+                  </div>
                 </div>
               </div>
 

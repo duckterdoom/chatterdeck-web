@@ -39,7 +39,7 @@ import { RouterLink } from 'vue-router'
             to="/product/chatterdeck-standard"
             class="w-full sm:w-auto px-8 py-4 bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-2xl shadow-chatter hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all duration-200 text-center flex items-center justify-center gap-3 group"
           >
-            <span>SỞ HỮU BỘ BÀI (199.000₫)</span>
+            <span>SỞ HỮU BỘ BÀI (129.000₫)</span>
             <span class="group-hover:translate-x-1 transition-transform">→</span>
           </RouterLink>
 

@@ -2,6 +2,7 @@
 import { RouterView, RouterLink } from 'vue-router'
 import AppHeader from './components/AppHeader.vue'
 import AppFooter from './components/AppFooter.vue'
+import AuthModals from './components/AuthModals.vue'
 import { useCart } from './composables/useCart'
 
 const { toastMessage, hideToast } = useCart()
@@ -23,6 +24,9 @@ const { toastMessage, hideToast } = useCart()
 
     <!-- Global Footer -->
     <AppFooter />
+
+    <!-- Global Auth & Member Program Modals -->
+    <AuthModals />
 
     <!-- Global Cart Toast Notification (Positioned at TOP to prevent Netlify badge overlap & ensure instant visibility) -->
     <transition name="toast-top">

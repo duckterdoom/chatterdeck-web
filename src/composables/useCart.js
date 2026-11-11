@@ -1,4 +1,5 @@
 import { ref, computed, watch } from 'vue'
+import { products } from '../data/products'
 
 const CART_STORAGE_KEY = 'chatterdeck_cart_data_v1'
 
@@ -6,7 +7,13 @@ const loadCart = () => {
   if (typeof window === 'undefined') return []
   try {
     const saved = localStorage.getItem(CART_STORAGE_KEY)
-    return saved ? JSON.parse(saved) : []
+    if (!saved) return []
+    const parsed = JSON.parse(saved)
+    // Sync each cart item with latest product catalog data (price, image, name)
+    return parsed.map(item => {
+      const fresh = products.find(p => p.id === item.product?.id)
+      return fresh ? { ...item, product: fresh } : item
+    })
   } catch (e) {
     console.error('Failed to load cart from storage', e)
     return []

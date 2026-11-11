@@ -1,12 +1,33 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { useCart } from '../composables/useCart'
+import { useAuth } from '../composables/useAuth'
 
 const route = useRoute()
-const { itemCount } = useCart()
+const { itemCount, showToast } = useCart()
+const {
+  user,
+  isLoggedIn,
+  notifications,
+  unreadCount,
+  showLoginModal,
+  showMemberModal,
+  logout,
+  markAllAsRead,
+  openProgramDetail
+} = useAuth()
+
 const mobileMenuOpen = ref(false)
 const policyDropdownOpen = ref(false)
+const accountDropdownOpen = ref(false)
+const notiFilter = ref('all') // 'all' | 'cskh' | 'game'
+
+const filteredNotifications = computed(() => {
+  if (notiFilter.value === 'all') return notifications.value
+  if (notiFilter.value === 'cskh') return notifications.value.filter(n => n.category === 'cskh')
+  return notifications.value.filter(n => n.category === 'game' || n.category === 'promo')
+})
 
 const navLinks = [
   { name: 'CỬA HÀNG', path: '/shop' },
@@ -28,6 +49,22 @@ const toggleMobileMenu = () => {
 
 const closeMobileMenu = () => {
   mobileMenuOpen.value = false
+}
+
+const handleOpenMember = () => {
+  accountDropdownOpen.value = false
+  showMemberModal.value = true
+}
+
+const handleProgramClick = (item) => {
+  accountDropdownOpen.value = false
+  openProgramDetail(item)
+}
+
+const handleLogout = () => {
+  accountDropdownOpen.value = false
+  logout()
+  showToast('Đã đăng xuất tài khoản')
 }
 </script>
 
@@ -149,12 +186,12 @@ const closeMobileMenu = () => {
           </div>
         </nav>
 
-        <!-- Right Side: Cart + Mobile Hamburger -->
-        <div class="flex items-center gap-3 sm:gap-4">
+        <!-- Right Side: Cart + Account + Mobile Hamburger -->
+        <div class="flex items-center gap-2 sm:gap-3 relative">
           <!-- Cart Button -->
           <RouterLink
             to="/cart"
-            class="flex items-center gap-2 px-4 py-2 rounded-full border-2 border-[#1E1B4B] bg-white hover:bg-purple-50 text-[#1E1B4B] shadow-sm hover:shadow-chatter transition-all duration-200"
+            class="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-full border-2 border-[#1E1B4B] bg-white hover:bg-purple-50 text-[#1E1B4B] shadow-sm hover:shadow-chatter transition-all duration-200"
             title="Giỏ hàng của bạn"
           >
             <svg class="w-4 h-4 text-[#7C3AED]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -169,6 +206,156 @@ const closeMobileMenu = () => {
               {{ itemCount }}
             </span>
           </RouterLink>
+
+          <!-- Guest: Login Button (Optional Login) -->
+          <button
+            v-if="!isLoggedIn"
+            @click="showLoginModal = true"
+            class="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full border-2 border-[#7C3AED] bg-purple-50 hover:bg-[#7C3AED] hover:text-white text-[#7C3AED] text-xs font-black uppercase tracking-wider shadow-sm transition-all duration-200 cursor-pointer"
+            title="Đăng nhập ChatterMember (Không bắt buộc)"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            <span class="hidden sm:inline">ĐĂNG NHẬP</span>
+          </button>
+
+          <!-- Logged In: Account Pill Button + Dropdown (Modeled after Image 2) -->
+          <div v-else class="relative">
+            <button
+              @click="accountDropdownOpen = !accountDropdownOpen"
+              class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-black text-xs shadow-sm transition-all cursor-pointer border-2 border-[#1E1B4B]"
+              title="Tài khoản & Chương trình ưu đãi"
+            >
+              <span class="max-w-[70px] truncate">{{ user.shortName }}</span>
+              <div class="relative">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span
+                  v-if="unreadCount > 0"
+                  class="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-amber-400 text-[#1E1B4B] text-[10px] font-black flex items-center justify-center border border-[#1E1B4B]"
+                >
+                  {{ unreadCount }}
+                </span>
+              </div>
+            </button>
+
+            <!-- Click-outside backdrop -->
+            <div
+              v-if="accountDropdownOpen"
+              class="fixed inset-0 z-40"
+              @click="accountDropdownOpen = false"
+            ></div>
+
+            <!-- Account & Notifications Dropdown Panel (Image 2 Layout) -->
+            <transition name="fade">
+              <div
+                v-if="accountDropdownOpen"
+                class="absolute right-0 mt-3 w-[340px] sm:w-[390px] bg-white rounded-3xl shadow-2xl border-2 border-[#1E1B4B] z-50 overflow-hidden text-[#1E1B4B]"
+              >
+                <!-- Top Member Portal Card (like "Truy cập Smember >" in Image 2) -->
+                <div class="p-3.5 pb-2">
+                  <button
+                    @click="handleOpenMember"
+                    class="w-full flex items-center justify-between p-3 rounded-2xl border-2 border-[#7C3AED] bg-purple-50/40 hover:bg-purple-50 transition-colors cursor-pointer group"
+                  >
+                    <div class="flex items-center gap-3">
+                      <img src="/logo.jpg" alt="ChatterMember" class="w-9 h-9 rounded-full object-cover border border-purple-300 bg-white" />
+                      <div class="text-left">
+                        <div class="text-sm font-black text-[#7C3AED] group-hover:underline">Truy cập ChatterMember</div>
+                        <div class="text-[11px] text-neutral-500 font-semibold">{{ user.fullName }} • {{ user.points.toLocaleString('vi-VN') }} điểm</div>
+                      </div>
+                    </div>
+                    <span class="text-[#7C3AED] font-black text-lg">›</span>
+                  </button>
+                </div>
+
+                <!-- Notifications Header Row -->
+                <div class="px-4 py-2 flex items-center justify-between">
+                  <h3 class="text-base font-black text-[#1E1B4B]">Thông báo</h3>
+                  <button
+                    @click="markAllAsRead"
+                    class="text-xs font-bold text-[#2563EB] hover:underline cursor-pointer"
+                  >
+                    Đánh dấu đã đọc tất cả
+                  </button>
+                </div>
+
+                <!-- Filter Pill Tabs ("Tất cả", "CSKH", "Minigame & Ưu đãi") -->
+                <div class="px-4 pb-3 flex items-center gap-2 border-b border-neutral-100">
+                  <button
+                    @click="notiFilter = 'all'"
+                    class="px-3.5 py-1 rounded-full text-xs font-bold border transition-colors cursor-pointer"
+                    :class="notiFilter === 'all' ? 'border-[#7C3AED] text-[#7C3AED] bg-purple-50' : 'border-neutral-300 text-neutral-600 hover:bg-neutral-50'"
+                  >
+                    Tất cả
+                  </button>
+                  <button
+                    @click="notiFilter = 'cskh'"
+                    class="px-3.5 py-1 rounded-full text-xs font-bold border transition-colors cursor-pointer"
+                    :class="notiFilter === 'cskh' ? 'border-[#7C3AED] text-[#7C3AED] bg-purple-50' : 'border-neutral-300 text-neutral-600 hover:bg-neutral-50'"
+                  >
+                    CSKH
+                  </button>
+                  <button
+                    @click="notiFilter = 'game'"
+                    class="px-3.5 py-1 rounded-full text-xs font-bold border transition-colors cursor-pointer"
+                    :class="notiFilter === 'game' ? 'border-[#7C3AED] text-[#7C3AED] bg-purple-50' : 'border-neutral-300 text-neutral-600 hover:bg-neutral-50'"
+                  >
+                    Ưu đãi & Game
+                  </button>
+                </div>
+
+                <!-- Scrollable Programs / Notifications List -->
+                <div class="max-h-80 overflow-y-auto divide-y divide-neutral-100">
+                  <div
+                    v-for="item in filteredNotifications"
+                    :key="item.id"
+                    @click="handleProgramClick(item)"
+                    class="p-4 flex items-start gap-3 transition-colors cursor-pointer hover:bg-purple-50/40"
+                    :class="!item.read ? 'bg-[#F0F6FF]' : 'bg-white'"
+                  >
+                    <!-- Icon with Unread Dot -->
+                    <div class="relative shrink-0 mt-0.5 text-neutral-700">
+                      <span v-if="item.icon === 'chat'" class="text-xl">💬</span>
+                      <span v-else-if="item.icon === 'game'" class="text-xl">🎮</span>
+                      <span v-else class="text-xl">🎁</span>
+                      <span
+                        v-if="!item.read"
+                        class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-rose-500 border border-white"
+                      ></span>
+                    </div>
+
+                    <!-- Content & Footer Row -->
+                    <div class="flex-1 space-y-2 text-xs">
+                      <p class="text-neutral-700 leading-snug" v-html="item.htmlTitle"></p>
+                      <div class="flex items-center justify-between text-[11px]">
+                        <span class="text-neutral-400 font-medium">{{ item.time }}</span>
+                        <span class="text-[#2563EB] font-bold hover:underline">Xem chi tiết</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Bar ("Đăng xuất" & "Đóng") -->
+                <div class="p-3 bg-white border-t border-neutral-100 flex items-center justify-between px-5">
+                  <button
+                    @click="handleLogout"
+                    class="text-xs font-bold text-rose-500 hover:underline cursor-pointer"
+                  >
+                    Đăng xuất
+                  </button>
+                  <button
+                    @click="accountDropdownOpen = false"
+                    class="text-sm font-bold text-[#2563EB] hover:underline cursor-pointer"
+                  >
+                    Đóng
+                  </button>
+                </div>
+              </div>
+            </transition>
+          </div>
 
           <!-- Mobile Hamburger Button -->
           <button
@@ -224,13 +411,33 @@ const closeMobileMenu = () => {
         <a href="tel:0988123456" class="font-black text-[#7C3AED]">0988.123.456</a>
       </div>
       
+      <!-- Quick Account / Login in Mobile Menu -->
+      <div class="py-1">
+        <button
+          v-if="!isLoggedIn"
+          @click="closeMobileMenu(); showLoginModal = true"
+          class="w-full py-2.5 px-4 bg-purple-100 text-[#7C3AED] font-black text-xs uppercase rounded-xl border border-purple-200 flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>👤</span>
+          <span>ĐĂNG NHẬP THÀNH VIÊN (KHÔNG BẮT BUỘC)</span>
+        </button>
+        <button
+          v-else
+          @click="closeMobileMenu(); showMemberModal = true"
+          class="w-full py-2.5 px-4 bg-[#7C3AED] text-white font-black text-xs uppercase rounded-xl flex items-center justify-between cursor-pointer"
+        >
+          <span>👤 {{ user.fullName }} ({{ user.points.toLocaleString('vi-VN') }}đ)</span>
+          <span class="bg-amber-400 text-[#1E1B4B] px-2 py-0.5 rounded-full text-[10px]">{{ unreadCount }} TB mới</span>
+        </button>
+      </div>
+
       <div class="pt-1">
         <RouterLink
           to="/product/chatterdeck-standard"
           @click="closeMobileMenu"
           class="block w-full py-3 bg-[#7C3AED] text-white text-center text-xs font-black uppercase tracking-widest rounded-xl shadow-chatter hover:bg-[#6D28D9] transition-colors"
         >
-          MUA BỘ BÀI CHATTERDECK (199.000₫)
+          MUA BỘ BÀI CHATTERDECK (129.000₫)
         </RouterLink>
       </div>
     </div>
