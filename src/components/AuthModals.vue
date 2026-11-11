@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuth } from '../composables/useAuth'
 import { useCart } from '../composables/useCart'
@@ -17,24 +17,30 @@ const {
 const { showToast } = useCart()
 
 const loginForm = ref({
-  name: 'Nguyễn Minh Việt',
-  phone: '0988 123 456',
-  email: 'minhviet@chatterdeck.vn',
-  password: '••••••'
+  identifier: '',
+  password: ''
+})
+const loginError = ref('')
+
+watch(showLoginModal, (opened) => {
+  if (opened) {
+    loginForm.value.identifier = ''
+    loginForm.value.password = ''
+    loginError.value = ''
+  }
 })
 
 const handleLoginSubmit = () => {
-  login(loginForm.value)
-  showToast(`Chào mừng ${user.value.fullName} đã đăng nhập ChatterMember!`)
-}
-
-const handleQuickDemoLogin = () => {
-  login({
-    name: 'Nguyễn Minh Việt',
-    phone: '0988 123 456',
-    email: 'minhviet@chatterdeck.vn'
+  loginError.value = ''
+  const result = login({
+    identifier: loginForm.value.identifier,
+    password: loginForm.value.password
   })
-  showToast('Đăng nhập thành công với tài khoản mẫu: Minh Việt!')
+  if (!result.ok) {
+    loginError.value = result.error
+    return
+  }
+  showToast(`Chào mừng ${result.user.fullName} đã đăng nhập ChatterMember!`)
 }
 
 const copyVoucher = (code) => {
@@ -52,7 +58,7 @@ const goToAction = (path) => {
 </script>
 
 <template>
-  <!-- 1. Mock Login Modal -->
+  <!-- 1. Login Modal -->
   <transition name="fade">
     <div
       v-if="showLoginModal"
@@ -73,50 +79,47 @@ const goToAction = (path) => {
             <img src="/logo.jpg" alt="ChatterDeck" class="w-full h-full object-cover" />
           </div>
           <span class="inline-block px-3 py-0.5 bg-purple-100 text-[#7C3AED] text-[10px] font-black uppercase tracking-wider rounded-full">
-            CHATTERMEMBER (ĐĂNG NHẬP MÔ PHỎNG)
+            CHATTERMEMBER
           </span>
           <h2 class="text-2xl font-black text-[#1E1B4B]">ĐĂNG NHẬP TÀI KHOẢN</h2>
           <p class="text-xs text-neutral-500">
-            Đăng nhập để mở khóa thông báo ưu đãi, voucher & minigame. <br />
-            <strong class="text-purple-700">(Khách hàng không cần đăng nhập vẫn mua sắm bình thường!)</strong>
+            Đăng nhập để mở khóa thông báo ưu đãi, voucher & minigame thành viên.
           </p>
         </div>
 
-        <form @submit.prevent="handleLoginSubmit" class="space-y-3.5 text-xs">
+        <form @submit.prevent="handleLoginSubmit" class="space-y-4 text-xs" autocomplete="off">
+          <div
+            v-if="loginError"
+            class="p-3 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl font-bold text-center"
+          >
+            {{ loginError }}
+          </div>
+
           <div>
-            <label class="block font-black uppercase tracking-wider text-[#1E1B4B] mb-1">
-              Tên hiển thị / Họ tên
+            <label class="block font-black uppercase tracking-wider text-[#1E1B4B] mb-1.5">
+              Tên tài khoản / SĐT / Email
             </label>
             <input
-              v-model="loginForm.name"
+              v-model="loginForm.identifier"
               type="text"
               required
-              placeholder="Ví dụ: Nguyễn Minh Việt"
-              class="w-full px-3.5 py-2.5 border-2 border-[#1E1B4B] rounded-xl font-bold focus:outline-hidden focus:border-[#7C3AED]"
+              autocomplete="off"
+              placeholder="Nhập tên tài khoản, SĐT hoặc email..."
+              class="w-full px-3.5 py-3 border-2 border-[#1E1B4B] rounded-xl font-bold placeholder:font-normal placeholder:text-neutral-400 focus:outline-hidden focus:border-[#7C3AED]"
             />
           </div>
 
           <div>
-            <label class="block font-black uppercase tracking-wider text-[#1E1B4B] mb-1">
-              Số điện thoại hoặc Email
-            </label>
-            <input
-              v-model="loginForm.phone"
-              type="text"
-              placeholder="0988 123 456"
-              class="w-full px-3.5 py-2.5 border-2 border-[#1E1B4B] rounded-xl font-bold focus:outline-hidden focus:border-[#7C3AED]"
-            />
-          </div>
-
-          <div>
-            <label class="block font-black uppercase tracking-wider text-[#1E1B4B] mb-1">
-              Mật khẩu (Nhập bất kỳ để thử)
+            <label class="block font-black uppercase tracking-wider text-[#1E1B4B] mb-1.5">
+              Mật khẩu
             </label>
             <input
               v-model="loginForm.password"
               type="password"
-              placeholder="••••••••"
-              class="w-full px-3.5 py-2.5 border-2 border-[#1E1B4B] rounded-xl font-bold focus:outline-hidden focus:border-[#7C3AED]"
+              required
+              autocomplete="new-password"
+              placeholder="Nhập mật khẩu..."
+              class="w-full px-3.5 py-3 border-2 border-[#1E1B4B] rounded-xl font-bold placeholder:font-normal placeholder:text-neutral-400 focus:outline-hidden focus:border-[#7C3AED]"
             />
           </div>
 
@@ -127,20 +130,6 @@ const goToAction = (path) => {
             ĐĂNG NHẬP NGAY →
           </button>
         </form>
-
-        <div class="relative flex py-1 items-center">
-          <div class="flex-grow border-t border-purple-100"></div>
-          <span class="flex-shrink mx-3 text-[10px] font-bold uppercase text-neutral-400">Hoặc dùng thử nhanh</span>
-          <div class="flex-grow border-t border-purple-100"></div>
-        </div>
-
-        <button
-          @click="handleQuickDemoLogin"
-          type="button"
-          class="w-full py-3 bg-purple-50 hover:bg-purple-100 text-[#7C3AED] border-2 border-purple-200 font-black text-xs uppercase tracking-wider rounded-2xl transition-colors cursor-pointer"
-        >
-          ⚡ Đăng nhập nhanh 1-Click: Minh Việt
-        </button>
       </div>
     </div>
   </transition>

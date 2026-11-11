@@ -207,12 +207,12 @@ const handleLogout = () => {
             </span>
           </RouterLink>
 
-          <!-- Guest: Login Button (Optional Login) -->
+          <!-- Guest: Login Button -->
           <button
             v-if="!isLoggedIn"
             @click="showLoginModal = true"
             class="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full border-2 border-[#7C3AED] bg-purple-50 hover:bg-[#7C3AED] hover:text-white text-[#7C3AED] text-xs font-black uppercase tracking-wider shadow-sm transition-all duration-200 cursor-pointer"
-            title="Đăng nhập ChatterMember (Không bắt buộc)"
+            title="Đăng nhập thành viên ChatterMember"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -419,7 +419,7 @@ const handleLogout = () => {
           class="w-full py-2.5 px-4 bg-purple-100 text-[#7C3AED] font-black text-xs uppercase rounded-xl border border-purple-200 flex items-center justify-center gap-2 cursor-pointer"
         >
           <span>👤</span>
-          <span>ĐĂNG NHẬP THÀNH VIÊN (KHÔNG BẮT BUỘC)</span>
+          <span>ĐĂNG NHẬP THÀNH VIÊN</span>
         </button>
         <button
           v-else

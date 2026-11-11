@@ -3,6 +3,60 @@ import { ref, computed, watch } from 'vue'
 const AUTH_STORAGE_KEY = 'chatterdeck_auth_user_v1'
 const NOTI_STORAGE_KEY = 'chatterdeck_auth_noti_v1'
 
+export const PRESET_ACCOUNTS = [
+  {
+    username: 'hoangyen',
+    fullName: 'Hoàng Yến',
+    shortName: 'Hoàng Yến',
+    phone: '0901 112 233',
+    email: 'hoangyen@chatterdeck.vn',
+    password: 'Yen@2026',
+    tier: 'ChatterMember Vàng',
+    points: 2450
+  },
+  {
+    username: 'haiyen',
+    fullName: 'Hải Yến',
+    shortName: 'Hải Yến',
+    phone: '0902 223 344',
+    email: 'haiyen@chatterdeck.vn',
+    password: 'HaiYen#88',
+    tier: 'ChatterMember Bạc',
+    points: 1680
+  },
+  {
+    username: 'thuytrang',
+    fullName: 'Thùy Trang',
+    shortName: 'Thùy Trang',
+    phone: '0903 334 455',
+    email: 'thuytrang@chatterdeck.vn',
+    password: 'Trang!999',
+    tier: 'ChatterMember Kim Cương',
+    points: 3820
+  },
+  {
+    username: 'hung',
+    fullName: 'Hùng',
+    shortName: 'Hùng',
+    phone: '0904 445 566',
+    email: 'hung@chatterdeck.vn',
+    password: 'Hung*2026',
+    tier: 'ChatterMember Bạc',
+    points: 1250
+  }
+]
+
+const normalizeText = (str) => {
+  return (str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .replace(/\s+/g, '')
+    .toLowerCase()
+    .trim()
+}
+
 const defaultNotifications = [
   {
     id: 'prog-1',
@@ -108,20 +162,28 @@ export function useAuth() {
     return notifications.value.filter(n => !n.read).length
   })
 
-  const login = (payload) => {
-    const rawName = (payload?.name || payload?.fullName || 'Minh Việt').trim()
-    const words = rawName.split(/\s+/)
-    const shortName = words[words.length - 1] || rawName
+  const login = ({ identifier, password }) => {
+    const normInput = normalizeText(identifier)
+    const matched = PRESET_ACCOUNTS.find((acc) => {
+      return (
+        normalizeText(acc.username) === normInput ||
+        normalizeText(acc.fullName) === normInput ||
+        normalizeText(acc.email) === normInput ||
+        normalizeText(acc.phone) === normInput
+      )
+    })
 
-    user.value = {
-      shortName,
-      fullName: rawName,
-      phone: payload?.phone || '0988 123 456',
-      email: payload?.email || 'member@chatterdeck.vn',
-      tier: 'ChatterMember Bạc',
-      points: 1250
+    if (!matched || matched.password !== (password || '').trim()) {
+      return {
+        ok: false,
+        error: 'Tên tài khoản, SĐT/Email hoặc mật khẩu không chính xác!'
+      }
     }
+
+    const { password: _, ...safeUser } = matched
+    user.value = safeUser
     showLoginModal.value = false
+    return { ok: true, user: safeUser }
   }
 
   const logout = () => {
