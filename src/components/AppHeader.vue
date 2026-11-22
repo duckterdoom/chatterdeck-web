@@ -33,6 +33,7 @@ const navLinks = [
   { name: 'CỬA HÀNG', path: '/shop' },
   { name: 'CHỦ ĐỀ THẺ', path: '/#chu-de' },
   { name: 'RÚT BÀI ONLINE', path: '/#rut-bai' },
+  { name: 'TRA CỨU ĐƠN', path: '/tra-cuu-don-hang' },
   { name: 'VỀ CHÚNG TÔI', path: '/#cau-chuyen' },
   { name: 'LIÊN HỆ', path: '/#lien-he' }
 ]

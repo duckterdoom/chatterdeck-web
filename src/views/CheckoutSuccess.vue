@@ -198,18 +198,47 @@ onMounted(() => {
           </RouterLink>
         </div>
 
+        <!-- Live Order Tracking Direct Action Card (Theo dõi đơn hàng qua nhiều trạng thái) -->
+        <div class="p-5 bg-gradient-to-r from-purple-50 via-white to-purple-50 rounded-2xl border-2 border-[#7C3AED] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#7C3AED] text-white text-[10px] font-black uppercase">
+              <span>🚚</span> THEO DÕI HÀNH TRÌNH
+            </div>
+            <div class="text-sm font-black text-[#1E1B4B]">
+              Mã theo dõi: <span class="font-mono text-[#7C3AED] text-base">{{ order ? order.orderNumber : 'CD-883921' }}</span>
+            </div>
+            <p class="text-xs text-neutral-600">
+              Bạn có thể theo dõi tiến độ đơn hàng qua 4 trạng thái bất cứ lúc nào (kể cả không đăng nhập).
+            </p>
+          </div>
+          
+          <RouterLink
+            :to="'/tra-cuu-don-hang?code=' + (order ? order.orderNumber : 'CD-883921')"
+            class="px-6 py-3 bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-black text-xs uppercase tracking-wider rounded-xl shadow-chatter transition-all shrink-0"
+          >
+            THEO DÕI ĐƠN HÀNG NÀY →
+          </RouterLink>
+        </div>
+
         <!-- Action Buttons -->
         <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
           <RouterLink
+            to="/tra-cuu-don-hang"
+            class="w-full sm:w-auto px-7 py-3 bg-purple-50 hover:bg-purple-100 text-[#7C3AED] font-black text-xs uppercase tracking-wider rounded-2xl border-2 border-purple-200 transition-colors text-center"
+          >
+            TRA CỨU CÁC ĐƠN KHÁC
+          </RouterLink>
+
+          <RouterLink
             to="/"
-            class="w-full sm:w-auto px-8 py-3.5 bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-black text-xs uppercase tracking-wider rounded-2xl transition-colors shadow-chatter text-center"
+            class="w-full sm:w-auto px-7 py-3 bg-[#1E1B4B] hover:bg-purple-900 text-white font-black text-xs uppercase tracking-wider rounded-2xl transition-colors shadow-chatter text-center"
           >
             QUAY VỀ TRANG CHỦ
           </RouterLink>
 
           <RouterLink
             to="/shop"
-            class="w-full sm:w-auto px-8 py-3.5 bg-white hover:bg-purple-50 text-[#1E1B4B] font-black text-xs uppercase tracking-wider rounded-2xl border-2 border-[#1E1B4B] transition-colors text-center"
+            class="w-full sm:w-auto px-7 py-3 bg-white hover:bg-purple-50 text-[#1E1B4B] font-black text-xs uppercase tracking-wider rounded-2xl border-2 border-[#1E1B4B] transition-colors text-center"
           >
             TIẾP TỤC KHÁM PHÁ CỬA HÀNG →
           </RouterLink>

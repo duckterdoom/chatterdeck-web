@@ -201,19 +201,28 @@ const goToAction = (path) => {
           </div>
         </div>
 
-        <div class="flex items-center justify-between pt-2 border-t border-purple-100">
+        <div class="flex items-center justify-between pt-2 border-t border-purple-100 gap-2">
           <button
             @click="logout(); showToast('Đã đăng xuất tài khoản')"
             class="text-xs font-bold text-rose-600 hover:underline cursor-pointer"
           >
-            Đăng xuất tài khoản
+            Đăng xuất
           </button>
-          <button
-            @click="showMemberModal = false"
-            class="px-6 py-2.5 bg-[#1E1B4B] text-white text-xs font-black uppercase rounded-xl cursor-pointer"
-          >
-            Đóng
-          </button>
+
+          <div class="flex items-center gap-2">
+            <button
+              @click="goToAction('/tra-cuu-don-hang')"
+              class="px-3.5 py-2 bg-purple-50 hover:bg-purple-100 text-[#7C3AED] text-xs font-bold rounded-xl border border-purple-200 cursor-pointer"
+            >
+              🚚 Đơn hàng của tôi
+            </button>
+            <button
+              @click="showMemberModal = false"
+              class="px-5 py-2 bg-[#1E1B4B] text-white text-xs font-black uppercase rounded-xl cursor-pointer"
+            >
+              Đóng
+            </button>
+          </div>
         </div>
       </div>
     </div>

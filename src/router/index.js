@@ -38,6 +38,16 @@ const routes = [
     meta: { title: 'Đặt hàng thành công - ChatterDeck' }
   },
   {
+    path: '/tra-cuu-don-hang',
+    name: 'OrderTracking',
+    component: () => import('../views/OrderTrackingView.vue'),
+    meta: { title: 'Tra cứu & Theo dõi đơn hàng - ChatterDeck' }
+  },
+  {
+    path: '/theo-doi-don-hang',
+    redirect: '/tra-cuu-don-hang'
+  },
+  {
     path: '/chinh-sach/giao-hang',
     name: 'ShippingPolicy',
     component: () => import('../views/ShippingPolicy.vue'),

@@ -129,6 +129,12 @@ import { RouterLink } from 'vue-router'
                 <span>🛒 Xem giỏ hàng & thanh toán</span>
               </RouterLink>
             </li>
+            <li>
+              <RouterLink to="/tra-cuu-don-hang" class="text-[#FDE047] hover:underline flex items-center gap-1.5 font-bold">
+                <span>🚚 Tra cứu tiến độ đơn hàng</span>
+                <span class="text-[9px] bg-amber-950 text-amber-300 px-1 py-0.5 border border-amber-700 rounded-sm">MỚI</span>
+              </RouterLink>
+            </li>
           </ul>
         </div>
 

@@ -3,11 +3,13 @@ import { ref, onMounted } from 'vue'
 import { useRouter, RouterLink } from 'vue-router'
 import { useCart } from '../composables/useCart'
 import { useAuth } from '../composables/useAuth'
+import { useOrders } from '../composables/useOrders'
 import { formatCurrency } from '../data/products'
 
 const router = useRouter()
 const { cart, subtotal, shippingFee, total, clearCart, showToast } = useCart()
 const { user, isLoggedIn } = useAuth()
+const { saveOrder } = useOrders()
 
 const paymentMethod = ref('cod') // 'cod' | 'bank'
 const isSubmitting = ref(false)
@@ -93,7 +95,7 @@ const handlePlaceOrder = () => {
   const formatDate = (d) => `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`
   const estimatedDelivery = `${formatDate(dStart)} – ${formatDate(dEnd)}`
 
-  // Save order info to sessionStorage for success page
+  // Save order info to persistent order store and sessionStorage
   const orderDetails = {
     orderNumber,
     customer: { ...form.value },
@@ -109,10 +111,15 @@ const handlePlaceOrder = () => {
     subtotal: subtotal.value,
     shippingFee: shippingFee.value,
     total: total.value,
+    status: 'pending',
     estimatedDelivery,
-    createdAt: new Date().toLocaleString('vi-VN')
+    createdAt: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' - ' + new Date().toLocaleDateString('vi-VN')
   }
+
+  // Save to persistent orders list for live tracking
+  saveOrder(orderDetails)
   
+  // Save for immediate display on success page
   sessionStorage.setItem('chatterdeck_last_order', JSON.stringify(orderDetails))
 
   setTimeout(() => {
@@ -142,10 +149,35 @@ const handlePlaceOrder = () => {
         </RouterLink>
       </div>
 
-      <!-- Test Project Notice Banner -->
-      <div class="bg-purple-100 border-2 border-purple-200 rounded-2xl p-4 text-[#7C3AED] text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-xs">
-        <span>💬</span>
-        <span>CHATTERDECK — MỖI LÁ BÀI MỘT CÂU CHUYỆN • ĐƠN HÀNG MÔ PHỎNG HỌC TẬP</span>
+      <!-- Guest Checkout & Order Tracking Code Banner (Khẳng định không cần login vẫn đặt được) -->
+      <div
+        v-if="!isLoggedIn"
+        class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 text-xs space-y-1 shadow-xs"
+      >
+        <div class="flex items-center gap-2 font-black text-emerald-900 uppercase">
+          <span class="text-base">🟢</span>
+          <span>ĐẶT HÀNG NHANH KHÔNG CẦN ĐĂNG NHẬP (GUEST CHECKOUT)</span>
+        </div>
+        <p class="text-emerald-800 leading-relaxed pl-6">
+          Bạn có thể đặt hàng ngay mà <strong>không cần tạo tài khoản hay đăng nhập</strong>. Khi hoàn tất, hệ thống sẽ cấp cho bạn một <strong>Mã đơn hàng riêng (CD-xxxxxx)</strong> để bạn có thể tự tra cứu hành trình giao hàng nhiều trạng thái bất cứ lúc nào!
+        </p>
+      </div>
+
+      <!-- Logged-in Member Checkout Banner -->
+      <div
+        v-else
+        class="bg-purple-100 border-2 border-purple-300 rounded-2xl p-4 text-xs flex items-center justify-between gap-3 shadow-xs"
+      >
+        <div class="flex items-center gap-2.5">
+          <span class="text-base">👤</span>
+          <div>
+            <div class="font-black text-[#1E1B4B] uppercase">Đang đặt hàng với tài khoản: {{ user.fullName }}</div>
+            <div class="text-purple-700">Đơn hàng sẽ được tự động đồng bộ vào tài khoản thành viên của bạn.</div>
+          </div>
+        </div>
+        <span class="text-[11px] font-bold bg-white text-[#7C3AED] px-3 py-1 rounded-full border border-purple-200">
+          ChatterMember
+        </span>
       </div>
 
       <!-- Checkout Form Layout -->
