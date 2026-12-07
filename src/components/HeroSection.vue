@@ -13,14 +13,14 @@ import { RouterLink } from 'vue-router'
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
         
         <!-- Badge -->
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-purple-100 text-[#7C3AED] border border-purple-200 text-xs font-black uppercase tracking-wider rounded-full shadow-xs">
-          <img src="/logo.jpg" alt="Logo" class="w-4 h-4 rounded-full object-cover" />
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-purple-100 text-[#7C3AED] border border-purple-200 text-xs font-black uppercase tracking-wide rounded-full shadow-xs">
+          <img src="/logo.jpg" alt="Logo" class="w-4 h-4 rounded-full object-cover shrink-0" />
           <span>CHATTERDECK — MỖI LÁ BÀI MỘT CÂU CHUYỆN</span>
         </div>
 
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.08] text-[#1E1B4B]">
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.16] text-[#1E1B4B]">
           RÚT MỘT LÁ,<br class="hidden sm:block" />
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#EC4899]">
+          <span class="inline-block pb-1 text-transparent bg-clip-text bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#EC4899]">
             MỞ NGÀN CÂU CHUYỆN.
           </span>
         </h1>

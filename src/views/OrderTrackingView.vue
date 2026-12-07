@@ -1,22 +1,29 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
+import { useAuth } from '../composables/useAuth'
 import { useOrders, ORDER_STATUSES, generateTimelineEvents } from '../composables/useOrders'
 import { formatCurrency } from '../data/products'
 
 const route = useRoute()
 const router = useRouter()
-const { orders, findOrder, updateOrderStatus } = useOrders()
+const { user, isLoggedIn } = useAuth()
+const { findOrder, getVisibleOrders, updateOrderStatus } = useOrders()
 
 const searchInput = ref('')
 const currentOrder = ref(null)
 const searchError = ref('')
 
+// Only expose orders relevant to the active auth state (member sees own orders; guest/logged-out sees guest orders only)
+const suggestedOrders = computed(() => {
+  return getVisibleOrders(user.value).slice(0, 4)
+})
+
 const doSearch = (query) => {
   searchError.value = ''
   const term = (query || searchInput.value || '').trim()
   if (!term) {
-    searchError.value = 'Vui lòng nhập Mã đơn hàng (ví dụ: CD-883921) hoặc Số điện thoại nhận hàng!'
+    searchError.value = 'Vui lòng nhập Mã đơn hàng (ví dụ: CD-529104) hoặc Số điện thoại nhận hàng!'
     return
   }
 
@@ -30,15 +37,54 @@ const doSearch = (query) => {
   }
 }
 
+const loadDefaultForCurrentState = () => {
+  const visible = getVisibleOrders(user.value)
+  if (isLoggedIn.value && visible.length > 0) {
+    currentOrder.value = visible[0]
+    searchInput.value = visible[0].orderNumber
+  } else {
+    currentOrder.value = null
+    searchInput.value = ''
+  }
+}
+
 onMounted(() => {
   const codeFromUrl = route.query.code || route.query.tracking
   if (codeFromUrl) {
-    searchInput.value = String(codeFromUrl)
-    doSearch(codeFromUrl)
-  } else if (orders.value.length > 0) {
-    // Default to the most recent order for convenient preview
-    currentOrder.value = orders.value[0]
-    searchInput.value = currentOrder.value.orderNumber
+    const found = findOrder(codeFromUrl)
+    // Prevent stale URL from showing an old logged-in member's order after logout
+    if (found && (!found.accountUsername || (isLoggedIn.value && user.value?.username === found.accountUsername))) {
+      currentOrder.value = found
+      searchInput.value = found.orderNumber
+    } else {
+      router.replace('/tra-cuu-don-hang')
+      loadDefaultForCurrentState()
+    }
+  } else {
+    loadDefaultForCurrentState()
+  }
+})
+
+// React cleanly whenever user logs out or switches account
+watch(user, (newUser, oldUser) => {
+  searchError.value = ''
+  if (!newUser && oldUser) {
+    // User logged out: wipe any trace of the logged-out user's order from tracking screen & URL
+    currentOrder.value = null
+    searchInput.value = ''
+    if (route.query.code || route.query.tracking) {
+      router.replace('/tra-cuu-don-hang')
+    }
+  } else if (newUser) {
+    // Logged in or switched account: load only this account's orders
+    const visible = getVisibleOrders(newUser)
+    if (visible.length > 0) {
+      currentOrder.value = visible[0]
+      searchInput.value = visible[0].orderNumber
+    } else {
+      currentOrder.value = null
+      searchInput.value = ''
+    }
   }
 })
 
@@ -76,7 +122,7 @@ const setStatusSim = (newKey) => {
         <h1 class="text-2xl sm:text-4xl font-black text-[#1E1B4B] tracking-tight">
           TRA CỨU TIẾN ĐỘ GIAO HÀNG
         </h1>
-        <p class="text-xs sm:text-sm text-neutral-600 max-w-xl mx-auto">
+        <p class="text-xs sm:text-sm text-neutral-600 max-w-xl mx-auto leading-relaxed">
           Khách hàng không cần đăng nhập vẫn có thể tra cứu đơn hàng bất kỳ lúc nào bằng <strong>Mã đơn hàng (CD-xxxxxx)</strong> hoặc <strong>Số điện thoại</strong>.
         </p>
       </div>
@@ -89,23 +135,25 @@ const setStatusSim = (newKey) => {
             <input
               v-model="searchInput"
               type="text"
-              placeholder="Nhập mã đơn (VD: CD-883921) hoặc SĐT đặt hàng..."
+              placeholder="Nhập mã đơn (VD: CD-529104) hoặc SĐT đặt hàng..."
               class="w-full pl-10 pr-4 py-3 border-2 border-[#1E1B4B] rounded-2xl text-xs sm:text-sm font-bold placeholder:font-normal placeholder:text-neutral-400 focus:outline-hidden focus:border-[#7C3AED]"
             />
           </div>
           <button
             type="submit"
-            class="px-7 py-3 bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs sm:text-sm font-black uppercase tracking-wider rounded-2xl shadow-chatter transition-colors cursor-pointer shrink-0"
+            class="px-7 py-3 bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs sm:text-sm font-black uppercase tracking-wider rounded-2xl shadow-chatter transition-colors cursor-pointer shrink-0 whitespace-nowrap"
           >
             TRA CỨU ĐƠN →
           </button>
         </form>
 
-        <!-- Quick Sample Lookup Buttons -->
-        <div class="flex flex-wrap items-center gap-2 text-xs pt-1">
-          <span class="text-neutral-500 font-bold text-[11px] uppercase">Gợi ý đơn mẫu:</span>
+        <!-- Scoped Quick Lookup Suggestions -->
+        <div v-if="suggestedOrders.length > 0" class="flex flex-wrap items-center gap-2 text-xs pt-1">
+          <span class="text-neutral-500 font-bold text-[11px] uppercase">
+            {{ isLoggedIn ? `Đơn hàng của ${user.shortName}:` : 'Gợi ý đơn vãng lai:' }}
+          </span>
           <button
-            v-for="sample in orders.slice(0, 3)"
+            v-for="sample in suggestedOrders"
             :key="sample.orderNumber"
             @click="doSearch(sample.orderNumber)"
             class="px-2.5 py-1 bg-purple-50 hover:bg-purple-100 text-[#7C3AED] font-mono font-bold rounded-lg border border-purple-200 transition-colors cursor-pointer text-[11px]"
@@ -114,10 +162,23 @@ const setStatusSim = (newKey) => {
           </button>
         </div>
 
+        <div v-else-if="isLoggedIn" class="text-xs text-neutral-500 italic pt-1">
+          Tài khoản <strong>{{ user.fullName }}</strong> hiện chưa có đơn hàng nào. Bạn vẫn có thể nhập mã đơn hàng để tra cứu!
+        </div>
+
         <!-- Search Error Alert -->
         <div v-if="searchError" class="p-3 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl text-xs font-bold">
           {{ searchError }}
         </div>
+      </div>
+
+      <!-- Prompt state when no order selected -->
+      <div v-if="!currentOrder && !searchError" class="bg-white border-2 border-dashed border-purple-300 rounded-3xl p-8 text-center space-y-3">
+        <div class="text-4xl">🔎</div>
+        <h2 class="text-lg font-black text-[#1E1B4B]">Nhập mã đơn hàng để xem tiến độ 4 trạng thái</h2>
+        <p class="text-xs text-neutral-500 max-w-md mx-auto leading-relaxed">
+          Sau khi đặt hàng (không cần đăng nhập), bạn sẽ nhận được mã riêng dạng <strong class="font-mono text-[#7C3AED]">CD-xxxxxx</strong>. Nhập mã hoặc chọn đơn gợi ý phía trên để theo dõi ngay!
+        </p>
       </div>
 
       <!-- Order Details & Multi-status Stepper -->
@@ -127,22 +188,22 @@ const setStatusSim = (newKey) => {
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b-2 border-purple-100">
           <div>
             <div class="text-[11px] font-bold text-neutral-400 uppercase">Mã đơn hàng của bạn:</div>
-            <div class="text-2xl sm:text-3xl font-black text-[#7C3AED] font-mono tracking-tight flex items-center gap-2">
+            <div class="text-2xl sm:text-3xl font-black text-[#7C3AED] font-mono tracking-tight flex flex-wrap items-center gap-2 mt-0.5">
               <span>{{ currentOrder.orderNumber }}</span>
-              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border bg-purple-50 text-purple-700 font-sans">
+              <span class="text-[11px] font-bold px-3 py-0.5 rounded-full border bg-purple-50 text-purple-700 font-sans">
                 {{ currentOrder.customer?.fullName }}
               </span>
             </div>
             <div class="text-xs text-neutral-500 mt-1">
-              Thời gian đặt: <strong class="text-[#1E1B4B] font-mono">{{ currentOrder.createdAt }}</strong>
+              Thời gian đặt: <strong class="text-[#1E1B4B] tabular-nums">{{ currentOrder.createdAt }}</strong>
             </div>
           </div>
 
           <!-- Current Status Badge -->
-          <div class="sm:text-right space-y-1">
+          <div class="sm:text-right space-y-1 shrink-0">
             <div class="text-[11px] font-bold text-neutral-400 uppercase">Trạng thái hiện tại:</div>
             <span
-              class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-2xl text-xs sm:text-sm font-black border uppercase tracking-wider"
+              class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-2xl text-xs sm:text-sm font-black border uppercase tracking-wide whitespace-nowrap"
               :class="currentStatusMeta.badgeClass"
             >
               <span>{{ currentStatusMeta.icon }}</span>
@@ -151,17 +212,17 @@ const setStatusSim = (newKey) => {
           </div>
         </div>
 
-        <!-- Multi-step Visual Progress Tracker (Nhiều trạng thái) -->
-        <div class="space-y-4">
+        <!-- Multi-step Visual Progress Tracker (4 Bước) -->
+        <div class="space-y-5">
           <div class="text-xs font-black uppercase tracking-wider text-[#1E1B4B]">
             TIẾN TRÌNH GIAO HÀNG (4 BƯỚC)
           </div>
 
           <div class="relative">
-            <!-- Background connecting line -->
-            <div class="hidden sm:block absolute top-6 left-8 right-8 h-1 bg-neutral-200 -z-0">
+            <!-- Background connecting line perfectly centered from Step 1 to Step 4 -->
+            <div class="hidden sm:block absolute top-6 left-[12.5%] right-[12.5%] h-1 bg-neutral-200 z-0 rounded-full">
               <div
-                class="h-full bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-emerald-500 transition-all duration-500"
+                class="h-full bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-emerald-500 transition-all duration-500 rounded-full"
                 :style="{ width: `${((currentStatusMeta.step - 1) / 3) * 100}%` }"
               ></div>
             </div>
@@ -171,7 +232,7 @@ const setStatusSim = (newKey) => {
               <div
                 v-for="(st, key) in ORDER_STATUSES"
                 :key="key"
-                class="flex sm:flex-col items-center sm:text-center gap-3 sm:gap-2"
+                class="flex sm:flex-col items-center sm:text-center gap-3 sm:gap-2.5"
               >
                 <!-- Step Circle -->
                 <div
@@ -185,14 +246,14 @@ const setStatusSim = (newKey) => {
                 </div>
 
                 <!-- Step Info -->
-                <div class="text-left sm:text-center">
+                <div class="text-left sm:text-center px-1">
                   <div
-                    class="text-xs font-black uppercase tracking-wider leading-tight"
+                    class="text-xs font-black uppercase tracking-wide leading-tight"
                     :class="st.step <= currentStatusMeta.step ? 'text-[#1E1B4B]' : 'text-neutral-400'"
                   >
                     {{ st.title }}
                   </div>
-                  <div class="text-[10px] text-neutral-500 mt-0.5 line-clamp-2">
+                  <div class="text-[11px] text-neutral-500 mt-1 leading-snug">
                     {{ st.subtitle }}
                   </div>
                 </div>
@@ -201,18 +262,18 @@ const setStatusSim = (newKey) => {
           </div>
         </div>
 
-        <!-- Interactive Demo Status Simulator (Dành cho kiểm tra / demo nhiều trạng thái) -->
-        <div class="p-4 bg-purple-50/70 border border-purple-200 rounded-2xl space-y-2">
-          <div class="flex items-center justify-between text-xs font-black uppercase text-purple-900">
+        <!-- Interactive Status Simulator -->
+        <div class="p-4 bg-purple-50/70 border border-purple-200 rounded-2xl space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs font-black uppercase text-purple-900">
             <span>🎮 MÔ PHỎNG ĐỔI TRẠNG THÁI (ĐỂ TEST TIẾN TRÌNH):</span>
-            <span class="text-[10px] font-normal lowercase">(chọn để xem cập nhật thời gian thực)</span>
+            <span class="text-[11px] font-semibold normal-case text-purple-700">(chọn trạng thái để xem cập nhật tức thì)</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <button
               v-for="(st, key) in ORDER_STATUSES"
               :key="key"
               @click="setStatusSim(key)"
-              class="py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer flex items-center justify-center gap-1.5"
+              class="py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
               :class="currentOrder.status === key
                 ? 'bg-[#7C3AED] text-white border-[#1E1B4B] shadow-sm'
                 : 'bg-white text-neutral-700 border-purple-200 hover:bg-purple-100'"
@@ -272,7 +333,7 @@ const setStatusSim = (newKey) => {
                   <span class="font-bold text-[#1E1B4B]" :class="{ 'text-[#7C3AED]': ev.done }">
                     {{ ev.title }}
                   </span>
-                  <span class="font-mono text-[11px] text-neutral-400">{{ ev.time }}</span>
+                  <span class="tabular-nums font-semibold text-[11px] text-neutral-400 shrink-0">{{ ev.time }}</span>
                 </div>
                 <p class="text-neutral-600 text-[11px] leading-relaxed">{{ ev.desc }}</p>
               </div>
@@ -318,16 +379,16 @@ const setStatusSim = (newKey) => {
                   />
                   <div>
                     <div class="font-bold text-[#1E1B4B] line-clamp-1">{{ item.name }}</div>
-                    <div class="text-neutral-400 font-mono text-[11px]">SL: {{ item.quantity }} × {{ formatCurrency(item.price) }}</div>
+                    <div class="text-neutral-400 tabular-nums text-[11px]">SL: {{ item.quantity }} × {{ formatCurrency(item.price) }}</div>
                   </div>
                 </div>
-                <span class="font-bold font-mono text-[#1E1B4B] shrink-0">
+                <span class="font-bold tabular-nums text-[#1E1B4B] shrink-0">
                   {{ formatCurrency(item.price * item.quantity) }}
                 </span>
               </div>
             </div>
 
-            <div class="pt-2 border-t border-purple-100 space-y-1 font-mono text-[11px]">
+            <div class="pt-2 border-t border-purple-100 space-y-1 tabular-nums text-[11px]">
               <div class="flex justify-between text-neutral-500">
                 <span>Tạm tính:</span>
                 <span>{{ formatCurrency(currentOrder.subtotal) }}</span>
@@ -336,9 +397,9 @@ const setStatusSim = (newKey) => {
                 <span>Phí ship:</span>
                 <span>{{ currentOrder.shippingFee === 0 ? 'MIỄN PHÍ' : formatCurrency(currentOrder.shippingFee) }}</span>
               </div>
-              <div class="flex justify-between text-xs font-black text-[#7C3AED] pt-1 border-t border-purple-100 font-sans">
+              <div class="flex justify-between text-xs font-black text-[#7C3AED] pt-1 border-t border-purple-100">
                 <span>TỔNG THANH TOÁN:</span>
-                <span class="font-mono text-sm">{{ formatCurrency(currentOrder.total) }}</span>
+                <span class="text-sm">{{ formatCurrency(currentOrder.total) }}</span>
               </div>
             </div>
           </div>

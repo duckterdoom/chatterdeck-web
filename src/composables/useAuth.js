@@ -189,6 +189,12 @@ export function useAuth() {
   const logout = () => {
     user.value = null
     showMemberModal.value = false
+    selectedProgram.value = null
+    if (typeof window !== 'undefined') {
+      try {
+        sessionStorage.removeItem('chatterdeck_last_order')
+      } catch (e) {}
+    }
   }
 
   const markAllAsRead = () => {

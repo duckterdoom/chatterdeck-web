@@ -8,26 +8,26 @@ const route = useRoute()
   <div class="min-h-screen bg-[#FDFCFE] py-12 px-4 sm:px-6 lg:px-8">
     <div class="max-w-4xl mx-auto space-y-6">
       
-      <!-- Top Policy Navigation Tabs (Khắc phục lỗi khó tìm chính sách đổi trả) -->
+      <!-- Top Policy Navigation Tabs -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-2 bg-purple-50/80 rounded-2xl border-2 border-purple-200">
         <RouterLink
           to="/chinh-sach/giao-hang"
-          class="text-center py-3 px-4 rounded-xl text-xs font-black uppercase tracking-wider transition-all"
+          class="flex items-center justify-center text-center py-3 px-4 rounded-xl text-xs font-black uppercase tracking-wide transition-all"
           :class="route.path === '/chinh-sach/giao-hang' ? 'bg-[#7C3AED] text-white shadow-sm' : 'text-neutral-700 hover:bg-white'"
         >
           📦 Vận chuyển & Giao hàng
         </RouterLink>
         <RouterLink
           to="/chinh-sach/doi-tra"
-          class="text-center py-3 px-4 rounded-xl text-xs font-black uppercase tracking-wider transition-all relative flex items-center justify-center gap-1.5"
+          class="flex items-center justify-center gap-1.5 text-center py-3 px-4 rounded-xl text-xs font-black uppercase tracking-wide transition-all"
           :class="route.path === '/chinh-sach/doi-tra' ? 'bg-[#7C3AED] text-white shadow-sm' : 'text-neutral-700 hover:bg-white'"
         >
           <span>🔄 Đổi trả 14 ngày (Cả đổi ý)</span>
-          <span class="text-[9px] bg-rose-500 text-white px-1.5 py-0.2 rounded-full font-bold">MỚI</span>
+          <span class="text-[9px] bg-rose-500 text-white px-1.5 py-0.5 rounded-full font-bold shrink-0">MỚI</span>
         </RouterLink>
         <RouterLink
           to="/chinh-sach/bao-mat"
-          class="text-center py-3 px-4 rounded-xl text-xs font-black uppercase tracking-wider transition-all"
+          class="flex items-center justify-center text-center py-3 px-4 rounded-xl text-xs font-black uppercase tracking-wide transition-all"
           :class="route.path === '/chinh-sach/bao-mat' ? 'bg-[#7C3AED] text-white shadow-sm' : 'text-neutral-700 hover:bg-white'"
         >
           🔒 Bảo mật dữ liệu
@@ -50,7 +50,7 @@ const route = useRoute()
           <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-[#1E1B4B]">
             CHÍNH SÁCH VẬN CHUYỂN & GIAO HÀNG
           </h1>
-          <p class="text-xs font-mono text-purple-600 uppercase">CẬP NHẬT: 2026</p>
+          <p class="text-xs font-bold text-purple-600 uppercase">CẬP NHẬT: 2026</p>
         </div>
 
         <!-- Section 1 -->
@@ -80,7 +80,7 @@ const route = useRoute()
           <h2 class="text-lg font-black uppercase tracking-wider text-[#1E1B4B]">
             3. PHÍ VẬN CHUYỂN
           </h2>
-          <div class="p-4 bg-purple-50/60 border-2 border-purple-200 rounded-2xl space-y-2 text-xs font-mono">
+          <div class="p-4 bg-purple-50/60 border-2 border-purple-200 rounded-2xl space-y-2 text-xs sm:text-sm">
             <p><strong>• Đơn hàng dưới 300.000₫:</strong> Phí đồng giá 30.000₫ toàn quốc.</p>
             <p class="text-[#7C3AED]"><strong>• Đơn hàng từ 300.000₫ trở lên:</strong> MIỄN PHÍ VẬN CHUYỂN (FREESHIP).</p>
           </div>

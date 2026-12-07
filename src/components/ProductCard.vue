@@ -34,7 +34,7 @@ const handleAddToCart = (e) => {
 
       <!-- Card Count Tag -->
       <div class="absolute top-3 right-3 z-10">
-        <span class="inline-flex items-center px-2.5 py-1 text-[10px] font-mono font-bold bg-[#1E1B4B] text-white rounded-full">
+        <span class="inline-flex items-center px-2.5 py-1 text-[10px] font-bold bg-[#1E1B4B] text-white rounded-full">
           {{ product.cardCount }}
         </span>
       </div>
@@ -88,14 +88,14 @@ const handleAddToCart = (e) => {
 
     <!-- Product Info Section -->
     <div class="p-5 flex flex-col flex-1 justify-between bg-white space-y-4">
-      <div class="space-y-1.5">
-        <div class="flex items-center justify-between text-xs text-neutral-500 font-mono">
-          <span class="uppercase font-bold text-[#7C3AED]">{{ product.category }}</span>
-          <span class="flex items-center gap-1 text-[#1E1B4B] font-bold">★ {{ product.rating }} ({{ product.reviewCount }})</span>
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs text-neutral-500">
+          <span class="uppercase font-extrabold tracking-wide text-[#7C3AED]">{{ product.category }}</span>
+          <span class="flex items-center gap-1 text-[#1E1B4B] font-bold tabular-nums">★ {{ product.rating }} ({{ product.reviewCount }})</span>
         </div>
 
         <RouterLink :to="`/product/${product.id}`" class="block group-hover:text-[#7C3AED] transition-colors">
-          <h3 class="text-base sm:text-lg font-black text-[#1E1B4B] tracking-tight leading-snug">
+          <h3 class="text-base sm:text-lg font-black text-[#1E1B4B] tracking-tight leading-snug line-clamp-2 min-h-[3.1rem]">
             {{ product.name }}
           </h3>
         </RouterLink>
@@ -106,19 +106,19 @@ const handleAddToCart = (e) => {
       </div>
 
       <!-- Price & Add to Cart Action -->
-      <div class="pt-3 border-t border-purple-100 flex items-center justify-between gap-3">
-        <div class="flex flex-col">
-          <span class="text-base sm:text-lg font-black text-[#1E1B4B] tracking-tight">
+      <div class="pt-3 border-t border-purple-100 flex items-center justify-between gap-2">
+        <div class="flex flex-col shrink-0">
+          <span class="text-base sm:text-lg font-black text-[#1E1B4B] tracking-tight tabular-nums">
             {{ formatCurrency(product.price) }}
           </span>
-          <span v-if="product.originalPrice" class="text-xs text-neutral-400 line-through">
+          <span v-if="product.originalPrice" class="text-xs text-neutral-400 line-through tabular-nums">
             {{ formatCurrency(product.originalPrice) }}
           </span>
         </div>
 
         <button
           @click="handleAddToCart"
-          class="px-4 py-2 bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-black uppercase tracking-wider rounded-xl shadow-sm hover:shadow-chatter transition-all cursor-pointer flex items-center gap-1.5 shrink-0"
+          class="px-3.5 sm:px-4 py-2.5 bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-[11px] sm:text-xs font-black uppercase tracking-wide rounded-xl shadow-sm hover:shadow-chatter transition-all cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
         >
           <span>+ THÊM VÀO GIỎ</span>
         </button>

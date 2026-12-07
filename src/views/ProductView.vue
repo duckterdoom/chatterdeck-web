@@ -64,7 +64,7 @@ const buyNow = () => {
               :alt="product.name"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             />
-            <div class="absolute bottom-3 left-3 bg-[#1E1B4B]/80 text-white text-[10px] font-mono px-3 py-1 rounded-full backdrop-blur-xs">
+            <div class="absolute bottom-3 left-3 bg-[#1E1B4B]/80 text-white text-[10px] font-bold px-3 py-1 rounded-full backdrop-blur-xs">
               ẢNH THỰC TẾ SẢN PHẨM
             </div>
           </div>
@@ -78,7 +78,7 @@ const buyNow = () => {
             <div class="absolute inset-0 rounded-2xl bg-[#EDE9FE] border-2 border-[#7C3AED] transform -rotate-4 translate-y-1 -translate-x-2 p-6 flex flex-col justify-between">
               <span class="text-[10px] font-black uppercase tracking-wider text-[#7C3AED]">GÓC THẤU HIỂU</span>
               <p class="text-base font-black text-[#2E1065] leading-snug">"Khi nhìn lại 5 năm qua, quyết định nào đã thay đổi con người bạn nhiều nhất?"</p>
-              <span class="text-[9px] font-mono text-purple-600 uppercase font-bold">💧 CHỐNG NƯỚC NHẸ</span>
+              <span class="text-[9px] text-purple-600 uppercase font-bold">💧 CHỐNG NƯỚC NHẸ</span>
             </div>
 
             <!-- Main Front Card Box -->
@@ -136,7 +136,7 @@ const buyNow = () => {
             </p>
 
             <!-- Rating -->
-            <div class="flex items-center gap-2 text-xs font-mono">
+            <div class="flex items-center gap-2 text-xs tabular-nums">
               <div class="text-amber-400">
                 ★★★★★
               </div>
@@ -318,7 +318,7 @@ const buyNow = () => {
               <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
                 "{{ rev.comment }}"
               </p>
-              <span class="text-[10px] text-neutral-400 font-mono">{{ rev.date }}</span>
+              <span class="text-[10px] text-neutral-400 tabular-nums">{{ rev.date }}</span>
             </div>
           </div>
           <p v-else class="text-xs text-neutral-500">Chưa có đánh giá nào cho sản phẩm này.</p>

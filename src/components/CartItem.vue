@@ -55,7 +55,7 @@ const removeItem = () => {
         >
           {{ item.product.name }}
         </RouterLink>
-        <div class="text-xs font-mono font-bold text-neutral-500">
+        <div class="text-xs font-bold text-neutral-500 tabular-nums">
           {{ formatCurrency(item.product.price) }}
         </div>
       </div>
@@ -90,7 +90,7 @@ const removeItem = () => {
         <div class="text-sm sm:text-base font-black text-[#1E1B4B]">
           {{ formatCurrency(item.product.price * item.quantity) }}
         </div>
-        <div class="text-[10px] font-mono text-neutral-400">
+        <div class="text-[10px] text-neutral-400 tabular-nums">
           {{ item.quantity }} x {{ formatCurrency(item.product.price) }}
         </div>
       </div>

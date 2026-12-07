@@ -73,9 +73,10 @@ const handleSubscribe = () => {
     <HeroSection />
 
     <!-- 2. Running Marquee Strip -->
-    <div class="bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#EC4899] text-white py-3 overflow-hidden text-xs font-black uppercase tracking-widest border-y-2 border-[#1E1B4B]">
-      <div class="animate-marquee whitespace-nowrap flex items-center gap-8">
-        <span class="inline-flex items-center gap-4">
+    <div class="bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#EC4899] text-white py-3 overflow-hidden text-xs font-black uppercase tracking-wider border-y-2 border-[#1E1B4B]">
+      <div class="animate-marquee whitespace-nowrap flex items-center">
+        <span class="inline-flex items-center gap-5 pr-5">
+          <span class="px-2.5 py-0.5 bg-white/20 rounded-full text-[#FEF08A]">🎓 DỰ ÁN CỦA SINH VIÊN MÔN EBU</span>
           <span class="text-amber-300">★</span>
           <span>CHATTERDECK — MỖI LÁ BÀI MỘT CÂU CHUYỆN</span>
           <span class="text-amber-300">★</span>
@@ -88,13 +89,12 @@ const handleSubscribe = () => {
           <span>GÓC THẤU HIỂU SÂU SẮC</span>
           <span class="text-amber-300">★</span>
           <span>KÍNH LỌC ĐỎ BÍ MẬT</span>
-          <span class="text-amber-300">★</span>
-          <span>CHẤT LIỆU CHỐNG NƯỚC NHẸ</span>
           <span class="text-amber-300">★</span>
           <span>CHƠI VUI HƠN – HIỂU NHAU HƠN</span>
           <span class="text-amber-300">★</span>
         </span>
-        <span class="inline-flex items-center gap-4">
+        <span class="inline-flex items-center gap-5 pr-5">
+          <span class="px-2.5 py-0.5 bg-white/20 rounded-full text-[#FEF08A]">🎓 DỰ ÁN CỦA SINH VIÊN MÔN EBU</span>
           <span class="text-amber-300">★</span>
           <span>CHATTERDECK — MỖI LÁ BÀI MỘT CÂU CHUYỆN</span>
           <span class="text-amber-300">★</span>
@@ -107,8 +107,6 @@ const handleSubscribe = () => {
           <span>GÓC THẤU HIỂU SÂU SẮC</span>
           <span class="text-amber-300">★</span>
           <span>KÍNH LỌC ĐỎ BÍ MẬT</span>
-          <span class="text-amber-300">★</span>
-          <span>CHẤT LIỆU CHỐNG NƯỚC NHẸ</span>
           <span class="text-amber-300">★</span>
           <span>CHƠI VUI HƠN – HIỂU NHAU HƠN</span>
           <span class="text-amber-300">★</span>
@@ -257,7 +255,7 @@ const handleSubscribe = () => {
               <span class="text-xs font-black uppercase tracking-wider text-[#E11D48] bg-rose-100 px-3 py-1 rounded-full border border-rose-200">
                 CHỦ ĐỀ 01
               </span>
-              <span class="text-xs font-mono font-bold text-rose-500">HỒNG PASTEL</span>
+              <span class="text-xs font-extrabold tracking-wide text-rose-500">HỒNG PASTEL</span>
             </div>
             <h3 class="text-2xl font-black uppercase tracking-tight text-[#881337]">
               BÓC PHỐT HÀI HƯỚC
@@ -290,7 +288,7 @@ const handleSubscribe = () => {
               <span class="text-xs font-black uppercase tracking-wider text-[#CA8A04] bg-amber-100 px-3 py-1 rounded-full border border-amber-200">
                 CHỦ ĐỀ 02
               </span>
-              <span class="text-xs font-mono font-bold text-amber-600">VÀNG BƠ</span>
+              <span class="text-xs font-extrabold tracking-wide text-amber-600">VÀNG BƠ</span>
             </div>
             <h3 class="text-2xl font-black uppercase tracking-tight text-[#78350F]">
               THỬ THÁCH NHANH TRÍ
@@ -323,7 +321,7 @@ const handleSubscribe = () => {
               <span class="text-xs font-black uppercase tracking-wider text-[#7C3AED] bg-purple-100 px-3 py-1 rounded-full border border-purple-200">
                 CHỦ ĐỀ 03
               </span>
-              <span class="text-xs font-mono font-bold text-purple-600">TÍM LAVENDER</span>
+              <span class="text-xs font-extrabold tracking-wide text-purple-600">TÍM LAVENDER</span>
             </div>
             <h3 class="text-2xl font-black uppercase tracking-tight text-[#4C1D95]">
               GÓC THẤU HIỂU
@@ -513,7 +511,7 @@ const handleSubscribe = () => {
             <!-- Card Footer -->
             <div class="pt-4 border-t border-purple-100 flex items-center justify-between text-xs font-bold text-neutral-400 relative z-10">
               <span class="text-purple-600">Rút một lá, mở ngàn câu chuyện</span>
-              <span class="text-[#1E1B4B] font-mono font-black">THẺ #{{ currentQuestionIndex + 1 }}</span>
+              <span class="text-[#1E1B4B] font-black tabular-nums">THẺ #{{ currentQuestionIndex + 1 }}</span>
             </div>
           </div>
         </div>
@@ -575,7 +573,7 @@ const handleSubscribe = () => {
           <p class="text-purple-200 text-sm sm:text-base leading-relaxed">
             Trọn bộ trải nghiệm "đỉnh" cho những buổi tụ tập sôi động cùng hội bạn: Đầy đủ 3 bộ bài chủ đề chính, Kính lọc màu đặc biệt soi câu hỏi ẩn và Sách hướng dẫn chi tiết!
           </p>
-          <div class="flex flex-wrap items-center gap-4 text-xs font-mono uppercase text-purple-200 justify-center lg:justify-start">
+          <div class="flex flex-wrap items-center gap-4 text-xs font-bold uppercase tracking-wide text-purple-200 justify-center lg:justify-start">
             <span>✓ Đầy đủ 3 bộ bài chủ đề</span>
             <span>✓ Kính lọc màu đặc biệt</span>
             <span>✓ Sách hướng dẫn chi tiết</span>
@@ -587,7 +585,7 @@ const handleSubscribe = () => {
               to="/product/combo-ban-be"
               class="inline-block px-8 py-4 bg-amber-400 hover:bg-white text-[#1E1B4B] font-black text-xs sm:text-sm uppercase tracking-wider rounded-2xl shadow-chatter transition-all"
             >
-              SỞ HỮU COMBO 149.000₫ →
+              SỞ HỮU COMBO 350.000₫ →
             </RouterLink>
           </div>
         </div>
@@ -657,7 +655,7 @@ const handleSubscribe = () => {
           <div class="pt-4 border-t border-purple-100 flex items-center justify-between text-xs">
             <div>
               <div class="font-black text-[#1E1B4B]">{{ review.author }}</div>
-              <div class="text-purple-600 font-mono text-[11px]">{{ review.role }}</div>
+              <div class="text-purple-600 font-semibold text-[11px]">{{ review.role }}</div>
             </div>
             <span class="text-[#7C3AED] font-black">✓ ĐÃ MUA HÀNG</span>
           </div>

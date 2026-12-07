@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, watch, onMounted } from 'vue'
 import { useRouter, RouterLink } from 'vue-router'
 import { useCart } from '../composables/useCart'
 import { useAuth } from '../composables/useAuth'
@@ -24,11 +24,32 @@ const form = ref({
   note: ''
 })
 
+const applyUserToForm = (u) => {
+  if (!u) return
+  if (!form.value.fullName) form.value.fullName = u.fullName
+  if (!form.value.phone) form.value.phone = u.phone
+  if (!form.value.email) form.value.email = u.email
+}
+
 onMounted(() => {
   if (isLoggedIn.value && user.value) {
-    if (!form.value.fullName) form.value.fullName = user.value.fullName
-    if (!form.value.phone) form.value.phone = user.value.phone
-    if (!form.value.email) form.value.email = user.value.email
+    applyUserToForm(user.value)
+  }
+})
+
+// Clear prefilled member info immediately if user logs out on /checkout, or update on login
+watch(user, (newUser, oldUser) => {
+  if (!newUser && oldUser) {
+    form.value.fullName = ''
+    form.value.phone = ''
+    form.value.email = ''
+    form.value.address = ''
+    form.value.note = ''
+    mockQrConfirmed.value = false
+  } else if (newUser) {
+    form.value.fullName = newUser.fullName
+    form.value.phone = newUser.phone
+    form.value.email = newUser.email
   }
 })
 
@@ -98,6 +119,7 @@ const handlePlaceOrder = () => {
   // Save order info to persistent order store and sessionStorage
   const orderDetails = {
     orderNumber,
+    accountUsername: isLoggedIn.value && user.value ? user.value.username : null,
     customer: { ...form.value },
     paymentMethod: paymentMethod.value,
     items: cart.value.map(item => ({
@@ -378,7 +400,7 @@ const handlePlaceOrder = () => {
                   </div>
 
                   <!-- Bank Info + Copy Buttons -->
-                  <div class="flex-1 w-full space-y-2.5 font-mono">
+                  <div class="flex-1 w-full space-y-2.5 text-xs">
                     <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-purple-100">
                       <span class="text-neutral-500">Ngân hàng:</span>
                       <span class="font-bold text-[#1E1B4B]">MB Bank (Quân Đội)</span>
@@ -461,10 +483,10 @@ const handlePlaceOrder = () => {
                 </div>
                 <div>
                   <div class="font-black text-[#1E1B4B] line-clamp-1">{{ item.product.name }}</div>
-                  <div class="text-neutral-400 font-mono text-[11px]">SL: {{ item.quantity }} × {{ formatCurrency(item.product.price) }}</div>
+                  <div class="text-neutral-400 tabular-nums text-[11px]">SL: {{ item.quantity }} × {{ formatCurrency(item.product.price) }}</div>
                 </div>
               </div>
-              <div class="font-black text-[#1E1B4B] shrink-0 font-mono">
+              <div class="font-black text-[#1E1B4B] shrink-0 tabular-nums">
                 {{ formatCurrency(item.product.price * item.quantity) }}
               </div>
             </div>
@@ -474,24 +496,24 @@ const handlePlaceOrder = () => {
           <div class="space-y-3 text-xs font-black uppercase tracking-wider pt-4 border-t-2 border-purple-100">
             <div class="flex items-center justify-between text-neutral-600">
               <span>TẠM TÍNH</span>
-              <span class="text-[#1E1B4B] font-mono text-sm">{{ formatCurrency(subtotal) }}</span>
+              <span class="text-[#1E1B4B] tabular-nums text-sm">{{ formatCurrency(subtotal) }}</span>
             </div>
 
             <div class="flex items-center justify-between text-neutral-600">
               <div class="flex flex-col">
                 <span>PHÍ VẬN CHUYỂN TOÀN QUỐC</span>
-                <span class="text-[10px] text-purple-600 font-normal lowercase">(miễn phí với đơn từ 300.000₫)</span>
+                <span class="text-[10px] text-purple-600 font-normal normal-case">(miễn phí với đơn từ 300.000₫)</span>
               </div>
               <span v-if="shippingFee === 0" class="text-emerald-600 font-black">MIỄN PHÍ (FREESHIP)</span>
-              <span v-else class="text-[#1E1B4B] font-mono text-sm">{{ formatCurrency(shippingFee) }}</span>
+              <span v-else class="text-[#1E1B4B] tabular-nums text-sm">{{ formatCurrency(shippingFee) }}</span>
             </div>
 
             <div class="pt-4 border-t-2 border-purple-100 flex items-baseline justify-between bg-purple-50/60 p-3 rounded-2xl">
               <div>
                 <span class="text-xs text-[#1E1B4B] font-black block">TỔNG THANH TOÁN</span>
-                <span class="text-[10px] text-neutral-500 font-mono lowercase">(đã bao gồm phí ship)</span>
+                <span class="text-[10px] text-neutral-500 font-medium normal-case">(đã bao gồm phí ship)</span>
               </div>
-              <span class="text-2xl text-[#7C3AED] font-mono font-black">{{ formatCurrency(total) }}</span>
+              <span class="text-2xl text-[#7C3AED] tabular-nums font-black">{{ formatCurrency(total) }}</span>
             </div>
           </div>
 
@@ -505,7 +527,7 @@ const handlePlaceOrder = () => {
             <span v-else>ĐANG XỬ LÝ...</span>
           </button>
 
-          <p class="text-[10px] text-center text-neutral-400 font-mono">
+          <p class="text-[11px] text-center text-neutral-400 font-medium">
             Rút một lá, mở ngàn câu chuyện • ChatterDeck
           </p>
 

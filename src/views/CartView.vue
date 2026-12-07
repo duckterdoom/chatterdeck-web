@@ -97,7 +97,7 @@ const {
           <div class="space-y-3 text-xs uppercase font-bold tracking-wider">
             <div class="flex items-center justify-between text-neutral-600">
               <span>TẠM TÍNH TIỀN HÀNG</span>
-              <span class="font-black text-[#1E1B4B] font-mono text-sm">{{ formatCurrency(subtotal) }}</span>
+              <span class="font-black text-[#1E1B4B] tabular-nums text-sm">{{ formatCurrency(subtotal) }}</span>
             </div>
 
             <!-- Clear Delivery Fee Breakdown (Khắc phục lỗi không thấy phí giao hàng) -->
@@ -107,16 +107,16 @@ const {
                 <span class="text-[10px] text-purple-600 font-normal lowercase">(freeship từ 300.000₫)</span>
               </div>
               <span v-if="shippingFee === 0" class="font-black text-emerald-600">MIỄN PHÍ</span>
-              <span v-else class="font-black text-[#1E1B4B] font-mono text-sm">{{ formatCurrency(shippingFee) }}</span>
+              <span v-else class="font-black text-[#1E1B4B] tabular-nums text-sm">{{ formatCurrency(shippingFee) }}</span>
             </div>
 
             <div class="pt-4 border-t-2 border-purple-100 flex items-baseline justify-between bg-purple-50/70 p-3 rounded-2xl">
               <div>
                 <span class="text-xs font-black text-[#1E1B4B] block">TỔNG CỘNG</span>
-                <span class="text-[9px] text-neutral-500 font-mono lowercase">(đã bao gồm phí ship)</span>
+                <span class="text-[10px] text-neutral-500 font-medium normal-case">(đã bao gồm phí ship)</span>
               </div>
               <div class="text-right">
-                <span class="text-2xl font-black text-[#7C3AED] font-mono">{{ formatCurrency(total) }}</span>
+                <span class="text-2xl font-black text-[#7C3AED] tabular-nums">{{ formatCurrency(total) }}</span>
               </div>
             </div>
           </div>
@@ -124,7 +124,7 @@ const {
           <!-- Checkout CTA Button -->
           <RouterLink
             to="/checkout"
-            class="w-full py-4 bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-black uppercase tracking-wider rounded-2xl shadow-chatter transition-all flex items-center justify-center gap-2 text-center block cursor-pointer"
+            class="w-full py-4 px-4 bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-black uppercase tracking-wide rounded-2xl shadow-chatter transition-all flex items-center justify-center gap-2 text-center cursor-pointer whitespace-nowrap"
           >
             <span>TIẾN HÀNH THANH TOÁN ({{ formatCurrency(total) }}) →</span>
           </RouterLink>
@@ -172,7 +172,7 @@ const {
         <div class="text-[10px] uppercase font-bold text-neutral-500">
           Tổng cộng <span class="font-normal text-purple-600">({{ shippingFee === 0 ? 'Freeship' : 'Ship 30k' }})</span>:
         </div>
-        <div class="text-lg font-black text-[#7C3AED] font-mono leading-tight">
+        <div class="text-lg font-black text-[#7C3AED] tabular-nums leading-tight">
           {{ formatCurrency(total) }}
         </div>
       </div>

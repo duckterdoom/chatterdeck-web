@@ -74,17 +74,17 @@ import { RouterLink } from 'vue-router'
               </RouterLink>
             </li>
             <li>
-              <RouterLink to="/product/boc-phot" class="hover:text-[#A78BFA] transition-colors">
+              <RouterLink to="/product/boc-phot-hai-huoc" class="hover:text-[#A78BFA] transition-colors">
                 🔥 Bóc Phốt Hài Hước
               </RouterLink>
             </li>
             <li>
-              <RouterLink to="/product/thu-thach" class="hover:text-[#A78BFA] transition-colors">
+              <RouterLink to="/product/thu-thach-nhanh-tri" class="hover:text-[#A78BFA] transition-colors">
                 ⚡ Thử Thách Nhanh Trí
               </RouterLink>
             </li>
             <li>
-              <RouterLink to="/product/thau-hieu" class="hover:text-[#A78BFA] transition-colors">
+              <RouterLink to="/product/goc-thau-hieu" class="hover:text-[#A78BFA] transition-colors">
                 🌙 Góc Thấu Hiểu
               </RouterLink>
             </li>
@@ -142,7 +142,7 @@ import { RouterLink } from 'vue-router'
         <div class="space-y-4">
           <h4 class="text-xs font-black uppercase tracking-widest text-white border-b border-purple-800 pb-2 flex items-center justify-between">
             <span>THÔNG TIN LIÊN HỆ</span>
-            <span class="text-[10px] text-emerald-400 font-mono">ĐANG MỞ CỬA</span>
+            <span class="text-[10px] text-emerald-400 font-bold tracking-wide">ĐANG MỞ CỬA</span>
           </h4>
           <div class="space-y-3 text-xs text-purple-200">
             <div class="flex items-start gap-2.5">
@@ -195,16 +195,16 @@ import { RouterLink } from 'vue-router'
       </div>
 
       <!-- Bottom Bar -->
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-purple-300/70">
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-purple-300/70 text-center sm:text-left">
         <p>
-          © 2026 ChatterDeck Vietnam. Mỗi lá bài một câu chuyện. Hotline CSKH: 0988.123.456.
+          © 2026 ChatterDeck Vietnam • Dự án của sinh viên môn EBU. Hotline CSKH: 0988.123.456.
         </p>
-        <div class="flex items-center gap-6">
-          <RouterLink to="/chinh-sach/doi-tra" class="hover:text-white transition-colors">Đổi trả 14 ngày</RouterLink>
+        <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+          <RouterLink to="/chinh-sach/doi-tra" class="hover:text-white transition-colors whitespace-nowrap">Đổi trả 14 ngày</RouterLink>
           <span class="text-purple-600">•</span>
-          <RouterLink to="/chinh-sach/giao-hang" class="hover:text-white transition-colors">Vận chuyển</RouterLink>
+          <RouterLink to="/chinh-sach/giao-hang" class="hover:text-white transition-colors whitespace-nowrap">Vận chuyển</RouterLink>
           <span class="text-purple-600">•</span>
-          <span class="text-purple-200 font-bold">Chơi vui hơn – Hiểu nhau hơn!</span>
+          <span class="text-purple-200 font-bold whitespace-nowrap">Chơi vui hơn – Hiểu nhau hơn!</span>
         </div>
       </div>
 

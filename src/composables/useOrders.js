@@ -1,6 +1,7 @@
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 
 const ORDERS_STORAGE_KEY = 'chatterdeck_orders_list_v2'
+const GUEST_ORDER_CODES_KEY = 'chatterdeck_guest_orders_v1'
 
 export const ORDER_STATUSES = {
   pending: {
@@ -37,10 +38,25 @@ export const ORDER_STATUSES = {
   }
 }
 
-// Generate realistic mock timeline events based on status
+const parseCreatedAt = (orderTime) => {
+  if (!orderTime) return new Date()
+  if (orderTime instanceof Date) return orderTime
+  const str = String(orderTime).trim()
+  // Parse format "HH:mm - DD/MM/YYYY"
+  const match = str.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/)
+  if (match) {
+    const [, hh, mm, dd, MM, yyyy] = match
+    const parsed = new Date(Number(yyyy), Number(MM) - 1, Number(dd), Number(hh), Number(mm))
+    if (!Number.isNaN(parsed.getTime())) return parsed
+  }
+  const fallback = new Date(str)
+  return Number.isNaN(fallback.getTime()) ? new Date() : fallback
+}
+
+// Generate realistic timeline events based on status
 export const generateTimelineEvents = (status, orderTime, customerCity) => {
   const city = customerCity || 'Hà Nội'
-  const baseDate = orderTime ? new Date(orderTime) : new Date()
+  const baseDate = parseCreatedAt(orderTime)
   const formatTime = (d) => {
     const hh = String(d.getHours()).padStart(2, '0')
     const mm = String(d.getMinutes()).padStart(2, '0')
@@ -132,9 +148,41 @@ export const generateTimelineEvents = (status, orderTime, customerCity) => {
 // Initial sample orders for instant testing and demonstration
 const seedOrders = [
   {
+    orderNumber: 'CD-529104',
+    trackingCode: 'GHTK-52910423',
+    carrier: 'Giao Hàng Tiết Kiệm (GHTK)',
+    accountUsername: null, // Public guest sample order
+    customer: {
+      fullName: 'Khách Hàng Vãng Lai',
+      phone: '0912 345 678',
+      email: 'khachhang@gmail.com',
+      address: '123 Đường Nguyễn Trãi, Phường 2, Quận 5',
+      city: 'TP. Hồ Chí Minh',
+      note: 'Để ở quầy lễ tân nếu không có nhà'
+    },
+    paymentMethod: 'cod',
+    items: [
+      {
+        id: 'chatterdeck-standard',
+        name: 'ChatterDeck - Hộp Tiêu Chuẩn',
+        price: 129000,
+        quantity: 1,
+        image: '/6.png',
+        badge: 'BÁN CHẠY NHẤT'
+      }
+    ],
+    subtotal: 129000,
+    shippingFee: 30000,
+    total: 159000,
+    status: 'delivered',
+    estimatedDelivery: 'Đã hoàn tất giao',
+    createdAt: '14:30 - 19/11/2026'
+  },
+  {
     orderNumber: 'CD-883921',
     trackingCode: 'GHTK-98218491',
     carrier: 'Giao Hàng Tiết Kiệm (GHTK)',
+    accountUsername: 'hoangyen', // Belongs to member Hoàng Yến
     customer: {
       fullName: 'Hoàng Yến',
       phone: '0901 112 233',
@@ -168,36 +216,6 @@ const seedOrders = [
     status: 'shipping',
     estimatedDelivery: '1 - 2 ngày làm việc',
     createdAt: '10:15 - 21/11/2026'
-  },
-  {
-    orderNumber: 'CD-529104',
-    trackingCode: 'GHTK-52910423',
-    carrier: 'Giao Hàng Tiết Kiệm (GHTK)',
-    customer: {
-      fullName: 'Khách Hàng Vãng Lai',
-      phone: '0912 345 678',
-      email: 'khachhang@gmail.com',
-      address: '123 Đường Nguyễn Trãi, Phường 2, Quận 5',
-      city: 'TP. Hồ Chí Minh',
-      note: 'Để ở quầy lễ tân nếu không có nhà'
-    },
-    paymentMethod: 'cod',
-    items: [
-      {
-        id: 'combo-ban-be',
-        name: 'ChatterDeck - Combo Tụ Tập Bạn Bè Full Box',
-        price: 149000,
-        quantity: 1,
-        image: '/7.png',
-        badge: 'TIẾT KIỆM 25%'
-      }
-    ],
-    subtotal: 149000,
-    shippingFee: 30000,
-    total: 179000,
-    status: 'delivered',
-    estimatedDelivery: 'Đã hoàn tất giao',
-    createdAt: '14:30 - 19/11/2026'
   }
 ]
 
@@ -210,13 +228,39 @@ const loadOrders = () => {
       return [...seedOrders]
     }
     const parsed = JSON.parse(saved)
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : [...seedOrders]
+    if (!Array.isArray(parsed) || parsed.length === 0) return [...seedOrders]
+    const memberByEmail = {
+      'hoangyen@chatterdeck.vn': 'hoangyen',
+      'haiyen@chatterdeck.vn': 'haiyen',
+      'thuytrang@chatterdeck.vn': 'thuytrang',
+      'hung@chatterdeck.vn': 'hung'
+    }
+    // Ensure orders carry proper accountUsername ownership when upgrading from older cached localStorage
+    return parsed.map(o => {
+      if (o.accountUsername === undefined) {
+        if (o.orderNumber === 'CD-883921') return { ...o, accountUsername: 'hoangyen' }
+        const matchedAccount = memberByEmail[(o.customer?.email || '').toLowerCase().trim()] || null
+        return { ...o, accountUsername: matchedAccount }
+      }
+      return o
+    })
   } catch (e) {
     return [...seedOrders]
   }
 }
 
+const loadGuestOrderCodes = () => {
+  if (typeof window === 'undefined') return []
+  try {
+    const saved = sessionStorage.getItem(GUEST_ORDER_CODES_KEY)
+    return saved ? JSON.parse(saved) : []
+  } catch (e) {
+    return []
+  }
+}
+
 const orders = ref(loadOrders())
+const guestOrderCodes = ref(loadGuestOrderCodes())
 
 const persistOrders = () => {
   if (typeof window !== 'undefined') {
@@ -228,16 +272,30 @@ const persistOrders = () => {
   }
 }
 
+const persistGuestCodes = () => {
+  if (typeof window !== 'undefined') {
+    try {
+      sessionStorage.setItem(GUEST_ORDER_CODES_KEY, JSON.stringify(guestOrderCodes.value))
+    } catch (e) {}
+  }
+}
+
 export function useOrders() {
   const saveOrder = (orderData) => {
     const newOrder = {
       ...orderData,
+      accountUsername: orderData.accountUsername || null,
       status: orderData.status || 'pending',
       trackingCode: orderData.trackingCode || ('GHTK-' + Math.floor(10000000 + Math.random() * 90000000)),
       carrier: 'Giao Hàng Tiết Kiệm (GHTK)'
     }
     orders.value.unshift(newOrder)
     persistOrders()
+
+    if (!newOrder.accountUsername) {
+      guestOrderCodes.value = [newOrder.orderNumber, ...guestOrderCodes.value.filter(c => c !== newOrder.orderNumber)]
+      persistGuestCodes()
+    }
     return newOrder
   }
 
@@ -249,13 +307,22 @@ export function useOrders() {
       const matchCleanNum = matchNum.replace('cd-', '')
       const matchPhone = String(o.customer?.phone || '').replace(/[^0-9]/g, '')
       const cleanDigits = clean.replace(/[^0-9]/g, '')
-      
+
       return (
         matchNum === clean ||
         matchCleanNum === clean ||
         (cleanDigits.length >= 8 && matchPhone.includes(cleanDigits))
       )
     }) || null
+  }
+
+  // Filter visible orders cleanly based on current auth state (prevents leaking logged-out user orders)
+  const getVisibleOrders = (currentUser) => {
+    if (currentUser && currentUser.username) {
+      return orders.value.filter(o => o.accountUsername === currentUser.username)
+    }
+    // When logged out / guest: only expose orders created in this guest session + public guest sample (never member accounts)
+    return orders.value.filter(o => !o.accountUsername)
   }
 
   const updateOrderStatus = (orderNumber, newStatus) => {
@@ -268,9 +335,11 @@ export function useOrders() {
 
   return {
     orders,
+    guestOrderCodes,
     ORDER_STATUSES,
     saveOrder,
     findOrder,
+    getVisibleOrders,
     updateOrderStatus,
     generateTimelineEvents
   }
