@@ -6,7 +6,7 @@ import { products } from '../data/products'
 const selectedCategory = ref('Tất cả')
 const searchQuery = ref('')
 
-const categories = ['Tất cả', 'Bộ bài chính', 'Bộ bài chủ đề', 'Phụ kiện', 'Combo']
+const categories = ['Tất cả', 'Bộ bài chính', 'Bộ bài chủ đề', 'Board Game', 'Phụ kiện', 'Combo']
 
 const filteredProducts = computed(() => {
   return products.filter(product => {

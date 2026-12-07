@@ -89,6 +89,17 @@ import { RouterLink } from 'vue-router'
               </RouterLink>
             </li>
             <li>
+              <RouterLink to="/product/hanh-trinh-ket-noi" class="hover:text-[#A78BFA] transition-colors flex items-center gap-1.5">
+                <span>🎲 Hành Trình Kết Nối</span>
+                <span class="text-[9px] bg-pink-900 text-pink-200 px-1.5 py-0.5 rounded-sm">MỚI</span>
+              </RouterLink>
+            </li>
+            <li>
+              <RouterLink to="/product/bo-the-lam-quen" class="hover:text-[#A78BFA] transition-colors">
+                👋 Bộ Thẻ Làm Quen
+              </RouterLink>
+            </li>
+            <li>
               <RouterLink to="/product/phu-kien-kinh-loc" class="hover:text-[#A78BFA] transition-colors">
                 🔮 Kính Lọc Màu & Sách HD
               </RouterLink>

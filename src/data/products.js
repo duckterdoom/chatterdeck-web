@@ -246,6 +246,88 @@ Mỗi câu trả lời là một cánh cửa mở vào thế giới nội tâm c
     ]
   },
   {
+    id: 'hanh-trinh-ket-noi',
+    name: 'ChatterDeck - Hành Trình Kết Nối',
+    subtitle: 'Board Game Trò Chuyện — Vừa chơi vừa trò chuyện, khám phá câu chuyện thú vị và gắn kết cả nhóm!',
+    price: 189000,
+    originalPrice: 239000,
+    category: 'Board Game',
+    cardCount: '45+ thẻ & Bàn cờ',
+    players: '2 - 6 người',
+    duration: '30 - 60 phút',
+    age: '15+',
+    badge: 'BOARD GAME MỚI',
+    rating: 5.0,
+    reviewCount: 142,
+    image: '/8.jpg',
+    gradient: 'bg-gradient-to-br from-[#A78BFA] via-[#8B5CF6] to-[#F472B6]',
+    cardAccent: '#8B5CF6',
+    tagline: 'Bàn cờ tương tác + Thẻ câu hỏi & thử thách — Vừa chơi vừa gắn kết cả nhóm!',
+    description: 'Phiên bản Board Game Trò Chuyện hoàn chỉnh với bàn cờ tương tác START–FINISH, 4 quân cờ màu, 2 viên xúc xắc và bộ thẻ câu hỏi & thử thách giúp cả nhóm vừa chơi vừa thấu hiểu nhau hơn.',
+    longDescription: `ChatterDeck - Hành Trình Kết Nối nâng tầm cuộc vui với trải nghiệm Board Game tương tác:
+- Bàn cờ tương tác sinh động: Đường đua màu sắc pastel từ START đến FINISH kèm các ô Thẻ Thử Thách bất ngờ.
+- Thẻ câu hỏi & thử thách: Những gợi ý thú vị (như "Kể về một kỷ niệm khiến bạn cười nhiều nhất!") giúp cả bàn mở lòng và chia sẻ đầy hào hứng.
+- Trọn bộ phụ kiện bàn cờ: Đi kèm 4 quân cờ pastel (tím, vàng, hồng, xanh dương) và 2 viên xúc xắc — mở hộp là chơi được ngay!
+- Phù hợp cho nhóm bạn tụ tập cà phê, sinh nhật, dã ngoại hoặc gắn kết cuối tuần.`,
+    features: [
+      'Bàn cờ tương tác START – FINISH tông pastel đẹp mắt',
+      'Kèm theo 4 quân cờ màu sắc và 2 viên xúc xắc tiêu chuẩn',
+      '45+ thẻ câu hỏi & thử thách gắn kết cả nhóm bạn',
+      'Chất liệu giấy dày cán màng chống nước nhẹ, bền đẹp'
+    ],
+    howToPlay: `1. Đặt bàn cờ ở giữa bàn, mỗi người chọn 1 quân cờ đặt tại ô START.
+2. Lần lượt tung 2 xúc xắc để di chuyển qua các ô màu pastel trên đường đua.
+3. Dừng tại ô nào thì rút Thẻ Câu Hỏi hoặc Thẻ Thử Thách tương ứng và chia sẻ cùng cả nhóm cho đến khi về đích FINISH!`,
+    reviews: [
+      {
+        name: 'Nguyễn Minh Khôi',
+        date: '04/12/2026',
+        rating: 5,
+        comment: 'Có thêm bàn cờ với xúc xắc và 4 quân cờ chơi cuốn hẳn, cả nhóm vừa đi cờ vừa kể kỷ niệm cười suốt buổi!'
+      }
+    ]
+  },
+  {
+    id: 'bo-the-lam-quen',
+    name: 'ChatterDeck - Bộ Thẻ Làm Quen',
+    subtitle: 'Thẻ Câu Hỏi Khởi Đầu Cuộc Trò Chuyện — Bắt chuyện tự nhiên và bớt ngại ngùng hơn!',
+    price: 109000,
+    originalPrice: 139000,
+    category: 'Bộ bài chủ đề',
+    cardCount: '45 lá bài',
+    players: '2 - 8 người',
+    duration: '20 - 45 phút',
+    age: '15+',
+    badge: 'DỄ BẮT CHUYỆN',
+    rating: 4.9,
+    reviewCount: 194,
+    image: '/9.jpg',
+    gradient: 'bg-gradient-to-br from-[#C084FC] via-[#A855F7] to-[#7C3AED]',
+    cardAccent: '#9333EA',
+    tagline: 'Dễ bắt chuyện • Nhẹ nhàng, dễ trả lời • Phù hợp cho người mới quen!',
+    description: 'Bộ thẻ câu hỏi khởi đầu cuộc trò chuyện giúp những người chưa quen nhau dễ dàng bắt chuyện một cách tự nhiên, nhẹ nhàng và xóa tan cảm giác ngại ngùng ban đầu.',
+    longDescription: `ChatterDeck - Bộ Thẻ Làm Quen là "chìa khóa phá băng" hoàn hảo cho những cuộc gặp gỡ mới:
+- Dễ bắt chuyện: Mở đầu tự nhiên cho buổi gặp gỡ đầu tiên, buổi hẹn cà phê, hoạt động CLB hoặc làm quen đồng nghiệp mới.
+- Nhẹ nhàng – Dễ trả lời: Các câu hỏi tinh tế, gần gũi (như "Bạn có thể giới thiệu ngắn gọn về bản thân không?", "Nếu được đi du lịch ngay bây giờ, bạn chọn nơi nào?") không gây áp lực cho người chơi.
+- Hợp cho người mới quen: Giúp mọi người tìm thấy điểm chung và kéo gần khoảng cách chỉ sau vài lượt rút thẻ.
+- Hộp tím pastel nhỏ gọn kèm thẻ bọc màng chống nước nhẹ tiện lợi mang theo.`,
+    features: [
+      '45 thẻ câu hỏi khởi đầu cuộc trò chuyện nhẹ nhàng, tinh tế',
+      'Xóa tan bầu không khí ngại ngùng cho người mới quen',
+      'Câu hỏi gần gũi, dễ trả lời, phù hợp mọi đối tượng 15+',
+      'Thiết kế nhỏ gọn màu tím pastel, chống thấm nước nhẹ'
+    ],
+    howToPlay: `Xào đều bộ thẻ và đặt ở giữa bàn. Lần lượt từng người rút một lá bài, đọc to câu hỏi và chia sẻ câu trả lời ngắn gọn để cả nhóm cùng làm quen một cách tự nhiên và cởi mở nhất!`,
+    reviews: [
+      {
+        name: 'Phạm Lan Anh',
+        date: '02/12/2026',
+        rating: 5,
+        comment: 'Nhóm CLB trường mình mới lập dùng bộ này phá băng cực hiệu quả, câu hỏi nhẹ nhàng mà vẫn rất duyên!'
+      }
+    ]
+  },
+  {
     id: 'combo-ban-be',
     name: 'ChatterDeck - Combo Tụ Tập Bạn Bè Full Box',
     subtitle: 'Trọn bộ trải nghiệm "đỉnh" cho những buổi tụ tập sôi động cùng hội bạn!',
